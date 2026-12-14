@@ -1,0 +1,183 @@
+{
+  "place": {
+    "name": "Toronto",
+    "region": "Ontario, Canada",
+    "lat": 43.6532,
+    "lon": -79.3832,
+    "timezone": "America/Toronto"
+  },
+  "date": "2025-06-23",
+  "label": "Sample · Toronto heat wave",
+  "note": "Real archive data from the June 2025 Ontario heat wave.",
+  "source": "sample",
+  "hours": [
+    {
+      "hour": 0,
+      "temp": 26.6,
+      "rh": 83,
+      "wind": 2.4,
+      "radiation": 0
+    },
+    {
+      "hour": 1,
+      "temp": 25.5,
+      "rh": 87,
+      "wind": 2.1,
+      "radiation": 0
+    },
+    {
+      "hour": 2,
+      "temp": 24.4,
+      "rh": 91,
+      "wind": 1.2,
+      "radiation": 0
+    },
+    {
+      "hour": 3,
+      "temp": 23.9,
+      "rh": 91,
+      "wind": 1.8,
+      "radiation": 0
+    },
+    {
+      "hour": 4,
+      "temp": 23.6,
+      "rh": 92,
+      "wind": 2.3,
+      "radiation": 0
+    },
+    {
+      "hour": 5,
+      "temp": 23.5,
+      "rh": 93,
+      "wind": 2.3,
+      "radiation": 3
+    },
+    {
+      "hour": 6,
+      "temp": 24.3,
+      "rh": 89,
+      "wind": 2.2,
+      "radiation": 77
+    },
+    {
+      "hour": 7,
+      "temp": 26,
+      "rh": 82,
+      "wind": 2.2,
+      "radiation": 229
+    },
+    {
+      "hour": 8,
+      "temp": 27.5,
+      "rh": 76,
+      "wind": 3.1,
+      "radiation": 404
+    },
+    {
+      "hour": 9,
+      "temp": 28.3,
+      "rh": 71,
+      "wind": 3.9,
+      "radiation": 576
+    },
+    {
+      "hour": 10,
+      "temp": 29.9,
+      "rh": 65,
+      "wind": 4.2,
+      "radiation": 723
+    },
+    {
+      "hour": 11,
+      "temp": 31.4,
+      "rh": 60,
+      "wind": 4.2,
+      "radiation": 763
+    },
+    {
+      "hour": 12,
+      "temp": 32.7,
+      "rh": 54,
+      "wind": 4.2,
+      "radiation": 841
+    },
+    {
+      "hour": 13,
+      "temp": 34,
+      "rh": 46,
+      "wind": 4.2,
+      "radiation": 845
+    },
+    {
+      "hour": 14,
+      "temp": 35.1,
+      "rh": 40,
+      "wind": 4.6,
+      "radiation": 833
+    },
+    {
+      "hour": 15,
+      "temp": 35.6,
+      "rh": 37,
+      "wind": 4.6,
+      "radiation": 803
+    },
+    {
+      "hour": 16,
+      "temp": 35.5,
+      "rh": 36,
+      "wind": 4.7,
+      "radiation": 682
+    },
+    {
+      "hour": 17,
+      "temp": 34.4,
+      "rh": 38,
+      "wind": 4.7,
+      "radiation": 525
+    },
+    {
+      "hour": 18,
+      "temp": 32.7,
+      "rh": 47,
+      "wind": 4.7,
+      "radiation": 347
+    },
+    {
+      "hour": 19,
+      "temp": 31.3,
+      "rh": 55,
+      "wind": 5,
+      "radiation": 174
+    },
+    {
+      "hour": 20,
+      "temp": 30.3,
+      "rh": 58,
+      "wind": 4.5,
+      "radiation": 40
+    },
+    {
+      "hour": 21,
+      "temp": 29.4,
+      "rh": 63,
+      "wind": 4.3,
+      "radiation": 0
+    },
+    {
+      "hour": 22,
+      "temp": 28.9,
+      "rh": 63,
+      "wind": 4,
+      "radiation": 0
+    },
+    {
+      "hour": 23,
+      "temp": 29.1,
+      "rh": 60,
+      "wind": 3.9,
+      "radiation": 0
+    }
+  ]
+}
