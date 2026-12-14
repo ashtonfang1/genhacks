@@ -44,9 +44,14 @@ function overlay() {
   #fx .hl{position:absolute;border:2px solid #e0491c;border-radius:7px;opacity:0;
       box-shadow:0 0 0 9999px rgba(23,21,15,.16);transition:opacity .35s ease}
   #fx .hl.on{opacity:1}
-  #fx .hl .tag{position:absolute;left:-2px;top:-36px;background:#e0491c;color:#fff;font-size:11px;
-      letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;white-space:nowrap;border-radius:3px}
-  #fx .hl.below .tag{top:calc(100% + 6px)}
+  #fx .tag{position:absolute;right:64px;bottom:88px;background:#e0491c;color:#fff;font-size:12px;
+      letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;white-space:nowrap;border-radius:3px;
+      opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .7s cubic-bezier(.22,.8,.2,1);
+      box-shadow:0 8px 20px rgba(23,21,15,.28)}
+  #fx .tag.on{opacity:1;transform:none}
+  #fx .lead{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+  #fx .lead.on{opacity:1}
+  #fx .lead line{stroke:#e0491c;stroke-width:2}
   #fx .cur{position:absolute;left:0;top:0;width:28px;height:28px;will-change:transform}
   #fx .cur svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
   #fx .ring{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:2px solid #e0491c;
@@ -78,8 +83,18 @@ function overlay() {
   const lt = fx.querySelector('.lt');
   const hlBox = document.createElement('div');
   hlBox.className = 'hl';
-  hlBox.innerHTML = '<span class="tag"></span>';
   fx.appendChild(hlBox);
+
+  const lead = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  lead.setAttribute('class', 'lead');
+  lead.setAttribute('viewBox', '0 0 1600 900');
+  const leadLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  lead.appendChild(leadLine);
+  fx.appendChild(lead);
+
+  const tag = document.createElement('div');
+  tag.className = 'tag';
+  fx.appendChild(tag);
 
   let hlTimer = null;
   let hlStop = null;
@@ -124,7 +139,7 @@ function overlay() {
       if (!el) return;
       clearInterval(hlTimer);
       clearTimeout(hlStop);
-      hlBox.querySelector('.tag').textContent = text;
+      tag.textContent = text;
       const place = () => {
         let r = el.getBoundingClientRect();
         try {
@@ -139,13 +154,23 @@ function overlay() {
         hlBox.style.top = `${r.top - 7}px`;
         hlBox.style.width = `${r.width + 14}px`;
         hlBox.style.height = `${r.height + 14}px`;
-        hlBox.classList.toggle('below', r.top < 96);
+        const t = tag.getBoundingClientRect();
+        leadLine.setAttribute('x1', r.left + r.width + 7);
+        leadLine.setAttribute('y1', r.top + r.height + 7);
+        leadLine.setAttribute('x2', t.left);
+        leadLine.setAttribute('y2', t.top + t.height / 2);
       };
       place();
       hlTimer = setInterval(place, 120);
-      requestAnimationFrame(() => hlBox.classList.add('on'));
+      requestAnimationFrame(() => {
+        hlBox.classList.add('on');
+        tag.classList.add('on');
+        lead.classList.add('on');
+      });
       hlStop = setTimeout(() => {
         hlBox.classList.remove('on');
+        tag.classList.remove('on');
+        lead.classList.remove('on');
         clearInterval(hlTimer);
       }, hold);
     },

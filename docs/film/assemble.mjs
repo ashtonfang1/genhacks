@@ -109,6 +109,10 @@ execFileSync(
   { stdio: 'inherit' },
 );
 
+const published = new URL('../../docs/demo.mp4', import.meta.url).pathname;
+fs.copyFileSync(output, published);
+console.log(`copied to ${published}`);
+
 const timeline = {
   total: Number(total.toFixed(2)),
   fade: FADE,

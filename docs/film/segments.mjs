@@ -1,7 +1,5 @@
 import { launch, record, encode, openApp, openStage, clickAt, clickText, moveTo, scrollToSel } from './lib.mjs';
 
-const wait = (page, ms) => page.waitForTimeout(ms);
-
 /** Absolute beats: a slow action can never push the rest of the scene late. */
 function clock(page) {
   const t0 = Date.now();
@@ -100,7 +98,7 @@ const SEGMENTS = {
     },
   },
   job: {
-    dur: 26.4,
+    dur: 24.5,
     open: (browser) => openApp(browser, { hash: '/plan' }),
     run: async ({ page }) => {
       const at = clock(page);
@@ -126,18 +124,18 @@ const SEGMENTS = {
       await at(8.6);
       await scrollToSel(page, '.summary-rows', 180, 1000);
       await at(9.8);
-      await page.evaluate(() => window.__fx.hl('.summary-rows', '11.2 L for four people', 5200));
-      await at(15.4);
+      await page.evaluate(() => window.__fx.hl('.summary-rows', '10.0 L for four people', 5200));
+      await at(14.2);
       await scrollToSel(page, '.toggle', 500, 1000);
-      await at(16.8);
+      await at(15.6);
       await clickAt(page, '.toggle', { ms: 700, settle: 500 });
-      await at(18.6);
+      await at(17.4);
       await page.evaluate(() => window.__fx.lt('Not acclimatised', 'The limits tighten', 4800));
-      await at(19.2);
+      await at(18.0);
       await scrollToSel(page, '.summary-rows', 180, 900);
-      await at(20.2);
-      await page.evaluate(() => window.__fx.hl('.summary-rows', 'Lower limit · stricter plan', 4800));
-      await at(25.2);
+      await at(19.0);
+      await page.evaluate(() => window.__fx.hl('.summary-rows', 'Lower limit · stricter plan', 4600));
+      await at(24.0);
     },
   },
   ask: {

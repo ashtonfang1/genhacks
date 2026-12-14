@@ -1,6 +1,6 @@
 # Demo film — shot list
 
-`docs/demo.mp4` is 3 minutes 11 seconds, 1600 × 900 at 30 fps, H.264 with AAC stereo. It has a voiceover and an original score. The narration is in [demo-vo.md](demo-vo.md).
+`docs/demo.mp4` is 3 minutes 9 seconds, 1600 × 900 at 30 fps, H.264 with AAC stereo. It has a voiceover and an original score. The narration is in [demo-vo.md](demo-vo.md).
 
 A contact sheet of the nine scenes is in [demo-contact.png](demo-contact.png).
 
@@ -12,11 +12,11 @@ The film is built from nine recorded scenes. Four are animated cards (`video-sta
 | 0:24 | The problem | Dark card, thermometer at 41° | Lines rise, mercury climbs, heat lines drift, glow pulses |
 | 0:39 | The plan | **Plan** page, Toronto sample day | Camera pushes in, cursor enters, headline and shift card are boxed, page scrolls to the timeline and the break list, then to the hourly table |
 | 1:13 | Conditions | **Conditions** page | Nav click, stat strip boxed, the heat curve is dragged from 15:00 to 12:00 and back, page scrolls to the ranked start times |
-| 1:42 | The job | **Job** page | Scroll to the crew row, three clicks on **One person more**, summary boxed, acclimatisation switched off, summary boxed again |
-| 2:08 | Ask Shade | Drawer over the plan | Drawer slides in, **How many breaks?** clicked, answer boxed, **I am not acclimatised** clicked, the plan changes to 0 h and the answer is boxed |
-| 2:27 | The guide | **Guide** page | Nav click, three cards boxed, page scrolls to the two heat emergencies and the first ten minutes |
-| 2:42 | The print card | Crew message and one-page card | Message rises, sheet settles, tape draws, six break rows appear, scan line passes |
-| 2:58 | End | `SHADE.` and the promise | Word scales in, line and chips rise, glow pulses, ticker runs |
+| 1:43 | The job | **Job** page | Scroll to the crew row, three clicks on **One person more**, summary boxed, acclimatisation switched off, summary boxed again |
+| 2:07 | Ask Shade | Drawer over the plan | Drawer slides in, **How many breaks?** clicked, answer boxed, **I am not acclimatised** clicked, the plan changes to 0 h and the answer is boxed |
+| 2:26 | The guide | **Guide** page | Nav click, three cards boxed, page scrolls to the two heat emergencies and the first ten minutes |
+| 2:40 | The print card | Crew message and one-page card | Message rises, sheet settles, tape draws, six break rows appear, scan line passes |
+| 2:57 | End | `SHADE.` and the promise | Word scales in, line and chips rise, glow pulses, ticker runs |
 
 ## How it is made
 
