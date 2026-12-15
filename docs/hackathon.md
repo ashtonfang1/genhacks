@@ -52,6 +52,7 @@ Deadline: **26 December 2026, 5:00 PM ET**. Late entries are not judged.
 - `docs/demo.mp4` — a 3-minute narrated film: animated cards, real app motion, voiceover, original score.
 - `docs/demo-poster.png` — the film poster and video thumbnail.
 - `docs/demo-script.md` — the shot list and the film structure.
+- `docs/shade-devpost-files.zip` — one download with the gallery images in order, the film, the poster, the shift card and the docs.
 
 ## Before you submit
 
