@@ -37,6 +37,10 @@ FILM_SLOW=2.3 node docs/film/segments.mjs guide
 
 # 3. score, transitions, voiceover mix and loudness; the script copies the film to docs/demo.mp4
 node docs/film/assemble.mjs
+
+# 4. the small zip for Devpost's Upload a File field (limit 35 MB): 720p film,
+#    the gallery, the shift-card PDF, the docs and the scripts
+bash docs/film/make-upload-zip.sh
 ```
 
 There are no word-for-word subtitles. The voice carries the narration; short captions in the lower third of each app scene carry the key line of the beat, and the app carries the numbers. Every scene moves: the cards rise, count and draw, the ticker runs, the app scrolls, the cursor clicks, the charts animate, and the callouts follow the feature they point at.
