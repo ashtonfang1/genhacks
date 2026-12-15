@@ -19,6 +19,8 @@ Voice: Kokoro 82M, voice `am_michael`, speed 0.95. It runs locally and is free. 
 
 ## Rebuild
 
+Needs: ffmpeg and ffprobe (`/tmp/ff`), Playwright with Chromium (`/tmp/pw`, `/tmp/pw-browsers`), a Python venv with numpy, soundfile and kokoro-onnx (`/tmp/py`), and the Kokoro 82M model files (`/tmp/tts`). The Vite dev server must be running on `http://localhost:3000`. Scratch output goes to `/tmp/film2`.
+
 ```bash
 # 1. voice: Kokoro 82M (am_michael, speed 0.95), one WAV per scene, from docs/film/vo/*.txt
 /tmp/py/bin/python docs/film/tts.py
@@ -37,4 +39,4 @@ FILM_SLOW=2.3 node docs/film/segments.mjs guide
 node docs/film/assemble.mjs
 ```
 
-The film has no captions in the frame. The voice carries the words, and the app carries the numbers. Every scene moves: the cards rise, count and draw, the ticker runs, the app scrolls, the cursor clicks, the charts animate, and the callouts follow the feature they point at.
+There are no word-for-word subtitles. The voice carries the narration; short captions in the lower third of each app scene carry the key line of the beat, and the app carries the numbers. Every scene moves: the cards rise, count and draw, the ticker runs, the app scrolls, the cursor clicks, the charts animate, and the callouts follow the feature they point at.

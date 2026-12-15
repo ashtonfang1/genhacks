@@ -91,7 +91,7 @@ const RUN = {
     await at(9.8);
     await scrollToSel(page, '.summary-rows', 200, 900);
     await at(10.4);
-    await page.evaluate(() => window.__fx.hl('.summary-rows', '10.0 L for four people', 4200));
+    await page.evaluate(() => window.__fx.hl('.summary-rows', '10.0 L water · 1 × 18 L jug', 4200));
     await at(13.6);
     await scrollToSel(page, '.toggle', 500, 900);
     await at(15.0);

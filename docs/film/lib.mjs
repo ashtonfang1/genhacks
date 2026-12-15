@@ -31,37 +31,37 @@ export const probe = (file) =>
 function overlay(slow) {
   const css = `
   #fx{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:'Plex Mono',ui-monospace,monospace;color:#f6f0e4}
-  #fx .scrim{position:absolute;left:0;right:0;bottom:0;height:310px;background:linear-gradient(to top,rgba(10,8,6,.88),rgba(10,8,6,.52) 42%,transparent)}
-  #fx .lt{position:absolute;left:64px;bottom:120px;max-width:1240px;opacity:0;transform:translateY(38px);
+  #fx .fx-scrim{position:absolute;left:0;right:0;bottom:0;height:310px;background:linear-gradient(to top,rgba(10,8,6,.88),rgba(10,8,6,.52) 42%,transparent)}
+  #fx .fx-lt{position:absolute;left:64px;bottom:120px;max-width:1240px;opacity:0;transform:translateY(38px);
       transition:opacity ${0.45 * slow}s ease,transform ${0.75 * slow}s cubic-bezier(.22,.8,.2,1)}
-  #fx .lt.on{opacity:1;transform:none}
-  #fx .lt .k{display:block;font-size:19px;font-weight:500;letter-spacing:.26em;color:#f3c33b;text-transform:uppercase;margin-bottom:12px}
-  #fx .lt .t{display:block;font-family:'Plex Sans',system-ui,sans-serif;font-size:45px;font-weight:600;letter-spacing:-.012em;
+  #fx .fx-lt.on{opacity:1;transform:none}
+  #fx .fx-lt .fx-k{display:block;font-size:19px;font-weight:500;letter-spacing:.26em;color:#f3c33b;text-transform:uppercase;margin-bottom:12px}
+  #fx .fx-lt .fx-t{display:block;font-family:'Plex Sans',system-ui,sans-serif;font-size:45px;font-weight:600;letter-spacing:-.012em;
       line-height:1.18;text-shadow:0 2px 22px rgba(10,8,6,.6)}
-  #fx .bar{position:absolute;left:64px;right:64px;bottom:36px;display:flex;justify-content:space-between;align-items:center;
+  #fx .fx-bar{position:absolute;left:64px;right:64px;bottom:36px;display:flex;justify-content:space-between;align-items:center;
       font-size:17px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,240,228,.85)}
-  #fx .bar .dot{display:inline-block;width:11px;height:11px;background:#e0491c;margin-right:14px}
-  #fx .bar b{color:#f3c33b;font-weight:500}
-  #fx .prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(246,240,228,.14)}
-  #fx .prog i{display:block;height:100%;width:0;background:#e0491c}
-  #fx .hl{position:absolute;border:3px solid #e0491c;border-radius:14px;opacity:0;transform:scale(.985);
+  #fx .fx-bar .fx-dot{display:inline-block;width:11px;height:11px;background:#e0491c;margin-right:14px}
+  #fx .fx-bar b{color:#f3c33b;font-weight:500}
+  #fx .fx-prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(246,240,228,.14)}
+  #fx .fx-prog i{display:block;height:100%;width:0;background:#e0491c}
+  #fx .fx-hl{position:absolute;border:3px solid #e0491c;border-radius:14px;opacity:0;transform:scale(.985);
       box-shadow:0 0 0 9999px rgba(10,8,6,.34),0 0 0 7px rgba(224,73,28,.16);
       transition:opacity ${0.35 * slow}s ease,transform ${0.5 * slow}s cubic-bezier(.22,.8,.2,1)}
-  #fx .hl.on{opacity:1;transform:none}
-  #fx .tag{position:absolute;right:64px;bottom:114px;display:flex;align-items:center;gap:13px;background:#14120d;color:#f6f0e4;
+  #fx .fx-hl.on{opacity:1;transform:none}
+  #fx .fx-tag{position:absolute;right:64px;bottom:114px;display:flex;align-items:center;gap:13px;background:#14120d;color:#f6f0e4;
       font-size:21px;font-weight:500;letter-spacing:.02em;padding:15px 26px;border-radius:999px;
       border:1.5px solid rgba(243,195,59,.6);opacity:0;transform:translateY(18px);
       transition:opacity ${0.35 * slow}s ease,transform ${0.55 * slow}s cubic-bezier(.22,.8,.2,1);
       box-shadow:0 16px 38px rgba(10,8,6,.5)}
-  #fx .tag i{width:11px;height:11px;border-radius:50%;background:#f3c33b;display:block;flex:none}
-  #fx .tag.on{opacity:1;transform:none}
-  #fx .lead{position:absolute;left:0;top:0;width:1920px !important;height:1080px !important;max-width:none !important;opacity:0;transition:opacity ${0.3 * slow}s ease}
-  #fx .lead.on{opacity:1}
-  #fx .lead line{stroke:#e0491c;stroke-width:2.5;stroke-opacity:.6;stroke-linecap:round}
-  #fx .cur{position:absolute;left:0;top:0;width:36px;height:36px;will-change:transform}
-  #fx .cur svg{filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
-  #fx .ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid #e0491c;border-radius:50%;opacity:0}
-  #fx .ring.go{animation:fxring ${0.6 * slow}s ease-out}
+  #fx .fx-tag i{width:11px;height:11px;border-radius:50%;background:#f3c33b;display:block;flex:none}
+  #fx .fx-tag.on{opacity:1;transform:none}
+  #fx .fx-lead{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0;transition:opacity ${0.3 * slow}s ease}
+  #fx .fx-lead.on{opacity:1}
+  #fx .fx-lead line{stroke:#e0491c;stroke-width:2.5;stroke-opacity:.6;stroke-linecap:round}
+  #fx .fx-cur{position:absolute;left:0;top:0;width:36px;height:36px;will-change:transform}
+  #fx .fx-cur svg{filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+  #fx .fx-ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid #e0491c;border-radius:50%;opacity:0}
+  #fx .fx-ring.go{animation:fxring ${0.6 * slow}s ease-out}
   @keyframes fxring{from{opacity:.95;transform:scale(.22)}to{opacity:0;transform:scale(1.55)}}
   `;
   const style = document.createElement('style');
@@ -71,20 +71,20 @@ function overlay(slow) {
   const fx = document.createElement('div');
   fx.id = 'fx';
   fx.innerHTML = `
-    <div class="scrim"></div>
-    <div class="lt"><span class="k"></span><span class="t"></span></div>
-    <div class="bar"><span><span class="dot"></span><b class="num">00</b> / <span class="name">The film</span></span>
-      <span class="right">Toronto · 23 Jun 2025 · 36 °C peak</span></div>
-    <div class="prog"><i></i></div>`;
+    <div class="fx-scrim"></div>
+    <div class="fx-lt"><span class="fx-k"></span><span class="fx-t"></span></div>
+    <div class="fx-bar"><span><span class="fx-dot"></span><b class="fx-num">00</b> / <span class="fx-name">The film</span></span>
+      <span class="fx-right">Toronto · 23 Jun 2025 · 36 °C peak</span></div>
+    <div class="fx-prog"><i></i></div>`;
   document.body.appendChild(fx);
 
-  const lt = fx.querySelector('.lt');
+  const lt = fx.querySelector('.fx-lt');
   const hlBox = document.createElement('div');
-  hlBox.className = 'hl';
+  hlBox.className = 'fx-hl';
   fx.appendChild(hlBox);
 
   const lead = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  lead.setAttribute('class', 'lead');
+  lead.setAttribute('class', 'fx-lead');
   lead.setAttribute('viewBox', '0 0 1920 1080');
   lead.setAttribute('width', '1920');
   lead.setAttribute('height', '1080');
@@ -93,12 +93,12 @@ function overlay(slow) {
   fx.appendChild(lead);
 
   const tag = document.createElement('div');
-  tag.className = 'tag';
+  tag.className = 'fx-tag';
   tag.innerHTML = '<i></i><span></span>';
   fx.appendChild(tag);
 
   const cur = document.createElement('div');
-  cur.className = 'cur';
+  cur.className = 'fx-cur';
   cur.innerHTML =
     '<svg viewBox="0 0 24 24" width="36" height="36"><path d="M4 2.5 19.5 12 12 13.4 8.6 20.6z" fill="#fffdf7" stroke="#14120d" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   fx.appendChild(cur);
@@ -118,7 +118,7 @@ function overlay(slow) {
     'pointerdown',
     (event) => {
       const ring = document.createElement('div');
-      ring.className = 'ring';
+      ring.className = 'fx-ring';
       ring.style.left = `${event.clientX}px`;
       ring.style.top = `${event.clientY}px`;
       fx.appendChild(ring);
@@ -130,9 +130,9 @@ function overlay(slow) {
 
   window.__fx = {
     bar(num, name, durMs) {
-      fx.querySelector('.num').textContent = num;
-      fx.querySelector('.name').textContent = name;
-      const fill = fx.querySelector('.prog i');
+      fx.querySelector('.fx-num').textContent = num;
+      fx.querySelector('.fx-name').textContent = name;
+      const fill = fx.querySelector('.fx-prog i');
       fill.style.transition = 'none';
       fill.style.width = '0%';
       requestAnimationFrame(() => {
@@ -142,8 +142,8 @@ function overlay(slow) {
     },
     lt(kicker, text, hold = 4000) {
       clearTimeout(ltTimer);
-      lt.querySelector('.k').textContent = kicker;
-      lt.querySelector('.t').textContent = text;
+      lt.querySelector('.fx-k').textContent = kicker;
+      lt.querySelector('.fx-t').textContent = text;
       lt.classList.add('on');
       ltTimer = setTimeout(() => lt.classList.remove('on'), hold * slow);
     },
@@ -188,6 +188,9 @@ function overlay(slow) {
       }, hold * slow);
     },
     zoom(scale, ox = 50, oy = 40, ms = 20000) {
+      // A transform on #root makes the app's fixed drawer and backdrop (Ask Shade) position
+      // against the whole page instead of the viewport, so skip the push-in while one is open.
+      if (document.querySelector('.drawer, .drawer-backdrop')) return;
       const root = document.getElementById('root');
       root.style.transformOrigin = `${ox}% ${oy}%`;
       root.style.transition = `transform ${ms * slow}ms cubic-bezier(.3,.08,.25,1)`;
@@ -322,7 +325,7 @@ export async function renderStage(browser, { name, scene, dur }) {
 
 export async function moveTo(page, x, y, ms = 700) {
   const start = await page.evaluate(() => {
-    const c = document.querySelector('#fx .cur');
+    const c = document.querySelector('#fx .fx-cur');
     const m = new DOMMatrixReadOnly(getComputedStyle(c).transform);
     return { x: m.m41 + 4, y: m.m42 + 3 };
   });

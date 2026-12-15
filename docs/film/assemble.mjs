@@ -62,8 +62,11 @@ SCENES.forEach((s, i) => {
 });
 filters.push(`${voiceOut.join('')}amix=inputs=${M}:normalize=0:dropout_transition=0[vo]`);
 filters.push('[vo]asplit=2[voMain][voKey]');
+// sidechaincompress ends when its key ends, so pad the voice key to the full length;
+// without it the score is cut at the last word.
+filters.push(`[voKey]apad=whole_dur=${(total + 0.5).toFixed(2)}[voKeyPad]`);
 filters.push(`[${M * 2}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=-8dB[m0]`);
-filters.push('[m0][voKey]sidechaincompress=threshold=0.007:ratio=5:attack=20:release=350:makeup=1[mduck]');
+filters.push('[m0][voKeyPad]sidechaincompress=threshold=0.007:ratio=5:attack=20:release=350:makeup=1[mduck]');
 filters.push("[voMain][mduck]amix=inputs=2:normalize=0:weights='1 1'[mix]");
 filters.push('[mix]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout]');
 

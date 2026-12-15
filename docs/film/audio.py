@@ -175,7 +175,7 @@ for s in starts[1:]:
     add(fxL, s, hit)
     add(fxR, s, hit)
 
-L = keysL + wetL * 0 + padL * 0.075 + sub * 0.2 + thump * 0.17 + hatL * 0.013 + air * 0.016 + fxL
+L = keysL + padL * 0.075 + sub * 0.2 + thump * 0.17 + hatL * 0.013 + air * 0.016 + fxL
 R = keysR + padR * 0.075 + sub * 0.2 + thump * 0.17 + hatR * 0.013 + air * 0.016 + fxR
 
 # Gentle master fades and level.
