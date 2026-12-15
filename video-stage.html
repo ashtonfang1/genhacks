@@ -2,455 +2,492 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Shade — film cards</title>
+    <title>Shade — film stage</title>
     <style>
-      @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: block; src: url('/fonts/anton.woff2') format('woff2'); }
-      @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: block; src: url('/fonts/plex-sans-400.woff2') format('woff2'); }
-      @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: block; src: url('/fonts/plex-sans-600.woff2') format('woff2'); }
-      @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: block; src: url('/fonts/plex-mono-400.woff2') format('woff2'); }
-      @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: block; src: url('/fonts/plex-mono-500.woff2') format('woff2'); }
+      @font-face { font-family: 'Anton'; src: url('/fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: block; }
+      @font-face { font-family: 'Plex Sans'; src: url('/fonts/plex-sans-400.woff2') format('woff2'); font-weight: 400; font-display: block; }
+      @font-face { font-family: 'Plex Sans'; src: url('/fonts/plex-sans-600.woff2') format('woff2'); font-weight: 600; font-display: block; }
+      @font-face { font-family: 'Plex Mono'; src: url('/fonts/plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: block; }
+      @font-face { font-family: 'Plex Mono'; src: url('/fonts/plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: block; }
+
       :root {
-        --paper: #f2ede2;
-        --ink: #17150f;
-        --accent: #e0491c;
-        --safety: #f3c33b;
-        --teal: #2f5d51;
-        --muted: #6b6355;
-        --display: 'Anton', Impact, sans-serif;
-        --sans: 'IBM Plex Sans', system-ui, sans-serif;
-        --mono: 'IBM Plex Mono', monospace;
+        --ink: #14120d;
+        --paper: #f2ecdf;
+        --card: #fbf7ee;
+        --orange: #e0491c;
+        --amber: #f3c33b;
+        --red: #c8391f;
+        --dark: #0e0c09;
+        --cream: #f6f0e4;
       }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--paper); }
-      body { font-family: var(--sans); color: var(--ink); }
-      .stage { position: relative; width: 1600px; height: 900px; overflow: hidden; }
-
-      /* ---------- always-moving bed ---------- */
-      .bed { position: absolute; inset: 0; pointer-events: none; }
-      .bed-grid {
-        position: absolute; inset: -40px;
-        background-image: linear-gradient(rgba(23,21,15,0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(23,21,15,0.05) 1px, transparent 1px);
-        background-size: 80px 80px;
-        animation: drift 18s linear infinite;
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--dark); }
+      #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'Plex Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .layer { position: absolute; inset: 0; }
+      .mono { font-family: 'Plex Mono', monospace; }
+      .anton { font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: 0.005em; }
+      .darkbg {
+        background:
+          radial-gradient(1100px 760px at 74% 16%, rgba(224, 73, 28, 0.22), transparent 62%),
+          radial-gradient(900px 700px at 12% 96%, rgba(243, 195, 59, 0.08), transparent 60%),
+          var(--dark);
       }
-      @keyframes drift { to { transform: translate3d(80px, 80px, 0); } }
-      .bed-grain {
-        position: absolute; inset: -60px; opacity: 0.16; mix-blend-mode: multiply;
-        background-image: radial-gradient(rgba(23,21,15,0.55) 0.6px, transparent 0.7px);
-        background-size: 3px 3px;
+      .dots { background-image: radial-gradient(rgba(246, 240, 228, 0.075) 1.6px, transparent 1.7px); background-size: 36px 36px; }
+      .paperbg {
+        background:
+          radial-gradient(1000px 700px at 85% 4%, rgba(255, 255, 255, 0.55), transparent 60%),
+          radial-gradient(900px 700px at 0% 100%, rgba(224, 73, 28, 0.07), transparent 60%),
+          var(--paper);
       }
-      .bed-warm {
-        position: absolute; width: 1500px; height: 1500px; border-radius: 50%;
-        left: -260px; top: -420px;
-        background: radial-gradient(circle, rgba(243,195,59,0.18), rgba(243,195,59,0) 62%);
-        animation: warm 26s ease-in-out infinite alternate;
-      }
-      @keyframes warm {
-        from { transform: translate3d(0,0,0) scale(1); }
-        to { transform: translate3d(150px,80px,0) scale(1.08); }
-      }
-      .bed-sweep {
-        position: absolute; top: -200px; bottom: -200px; width: 420px;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-        transform: rotate(14deg);
-        animation: sweep 7.5s cubic-bezier(.4,0,.2,1) infinite;
-      }
-      @keyframes sweep {
-        0% { left: -520px; opacity: 0; }
-        12% { opacity: 1; }
-        70% { opacity: 1; }
-        100% { left: 1700px; opacity: 0; }
-      }
-      .stripes {
-        position: absolute; left: 0; right: 0; top: 0; height: 22px;
-        background: repeating-linear-gradient(-45deg, var(--safety) 0 18px, var(--ink) 18px 36px);
-        background-size: 51px 51px;
-        animation: hazard 3.6s linear infinite;
-      }
-      @keyframes hazard { to { background-position: 51px 0; } }
-      .bar {
-        position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
-        background: var(--ink); color: var(--paper);
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 0 40px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-        z-index: 30;
-      }
-      .bar b { color: var(--safety); font-weight: 500; }
-      .bar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: blink 1.4s ease-in-out infinite; }
-      @keyframes blink { 50% { opacity: 0.25; } }
-      .top {
-        position: absolute; left: 40px; right: 104px; top: 44px; z-index: 20;
-        display: flex; justify-content: space-between;
-        font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-      }
-      .card { position: absolute; inset: 0; display: none; }
-      .card.on { display: block; }
-
-      /* ---------- title ---------- */
-      .t-kicker { position: absolute; left: 64px; top: 226px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.34em; color: var(--accent); text-transform: uppercase; }
-      .t-word { position: absolute; left: 56px; top: 252px; font-family: var(--display); font-size: 210px; line-height: 0.86; letter-spacing: -0.02em; }
-      .t-word i { font-style: normal; color: var(--accent); font-size: 0.34em; }
-      .t-rule { position: absolute; left: 64px; top: 460px; height: 4px; background: var(--ink); width: 0; }
-      .t-line { position: absolute; left: 64px; font-family: var(--sans); font-weight: 600; font-size: 62px; line-height: 1.02; letter-spacing: -0.03em; opacity: 0; }
-      .t-line.a { top: 490px; }
-      .t-line.b { top: 560px; color: var(--accent); }
-      .t-sub { position: absolute; left: 66px; top: 668px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.2em; color: var(--muted); opacity: 0; }
-      .t-card {
-        position: absolute; left: 1000px; top: 290px; width: 430px; background: #fffdf7;
-        border: 2px solid var(--ink); box-shadow: 14px 14px 0 rgba(23,21,15,0.14);
-        transform: rotate(-2.4deg) translateY(40px); opacity: 0;
-        animation: float 7s ease-in-out infinite alternate;
-      }
-      @keyframes float { from { margin-top: 0; } to { margin-top: -9px; } }
-      .t-card header { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; padding: 9px 14px; display: flex; justify-content: space-between; }
-      .t-grid { display: grid; grid-template-columns: 1fr 1fr; }
-      .t-grid div { padding: 16px 18px 14px; border-right: 1px solid #d9d1bf; border-bottom: 1px solid #d9d1bf; }
-      .t-grid div:nth-child(2n) { border-right: 0; }
-      .t-grid strong { display: block; font-family: var(--display); font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
-      .t-grid strong.hot { color: var(--accent); }
-      .t-grid span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
-      .t-meter { height: 10px; margin: 16px 18px 10px; background: var(--safety); position: relative; overflow: hidden; }
-      .t-meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--teal); }
-      .t-foot { font-family: var(--mono); font-size: 10.5px; color: var(--muted); padding: 0 18px 16px; letter-spacing: 0.04em; }
-      .t-sun { position: absolute; left: 980px; top: 120px; width: 520px; height: 140px; opacity: 0.5; }
-      .t-sun .arc { position: absolute; inset: 0; border-top: 2px dashed rgba(23,21,15,0.25); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-      .t-sun .orb { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 10px rgba(224,73,28,0.14); animation: orb 9s ease-in-out infinite alternate; }
-      @keyframes orb { from { left: 6px; top: 96px; } to { left: 470px; top: 6px; } }
-
-      /* ---------- problem ---------- */
-      .p-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: 46px; background: var(--ink); color: var(--paper); overflow: hidden; }
-      .p-glow { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; left: 900px; top: -300px; background: radial-gradient(circle, rgba(224,73,28,0.55), rgba(224,73,28,0) 62%); animation: pulse 5s ease-in-out infinite; }
-      @keyframes pulse { 50% { transform: scale(1.12); opacity: 0.75; } }
-      .p-heat { position: absolute; left: 0; right: 0; bottom: 0; height: 320px; opacity: 0.5; }
-      .p-heat i { position: absolute; bottom: -60px; width: 2px; height: 260px; background: linear-gradient(0deg, rgba(243,195,59,0), rgba(243,195,59,0.5)); animation: rise 4.5s linear infinite; }
-      @keyframes rise { from { transform: translateY(60px) scaleY(0.4); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-220px) scaleY(1.2); opacity: 0; } }
-      .p-kicker { position: absolute; left: 90px; top: 120px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.34em; color: var(--safety); text-transform: uppercase; }
-      .p-line { position: absolute; left: 86px; font-family: var(--display); font-size: 96px; line-height: 0.98; letter-spacing: -0.01em; opacity: 0; }
-      .p-line.a { top: 196px; }
-      .p-line.b { top: 306px; color: var(--safety); }
-      .p-line.c { top: 470px; font-size: 116px; color: var(--accent); }
-      .p-small { position: absolute; left: 92px; top: 652px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; color: #cfc7b6; opacity: 0; }
-      .p-therm { position: absolute; right: 46px; top: 150px; width: 260px; height: 560px; }
-      .p-therm .tube { position: absolute; left: 100px; top: 0; width: 60px; height: 470px; border: 3px solid #cfc7b6; border-radius: 30px; overflow: hidden; }
-      .p-therm .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(0deg, var(--accent), var(--safety)); }
-      .p-therm .bulb { position: absolute; left: 70px; top: 420px; width: 120px; height: 120px; border-radius: 50%; border: 3px solid #cfc7b6; background: var(--accent); animation: pulse 3.2s ease-in-out infinite; }
-      .p-therm .tick { position: absolute; left: 176px; width: 26px; height: 2px; background: #8f8879; }
-      .p-therm .val { position: absolute; left: 214px; font-family: var(--mono); font-size: 13px; color: #cfc7b6; }
-      .p-therm .now { position: absolute; left: 214px; top: 96px; font-family: var(--display); font-size: 54px; color: var(--safety); font-variant-numeric: tabular-nums; }
-
-      /* ---------- print ---------- */
-      .pr-kicker { position: absolute; left: 64px; top: 70px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.3em; color: var(--accent); text-transform: uppercase; }
-      .pr-title { position: absolute; left: 60px; top: 96px; font-family: var(--display); font-size: 92px; line-height: 0.95; }
-      .pr-sheet { position: absolute; left: 760px; top: 50px; width: 700px; height: 748px; background: #fffdf7; border: 2px solid var(--ink); box-shadow: 18px 18px 0 rgba(23,21,15,0.12); padding: 34px 38px; overflow: hidden; }
-      .pr-scan { position: absolute; left: 0; right: 0; height: 90px; background: linear-gradient(180deg, rgba(243,195,59,0), rgba(243,195,59,0.35), rgba(243,195,59,0)); animation: scan 4.2s linear infinite; }
-      @keyframes scan { from { top: -90px; } to { top: 760px; } }
-      .pr-sheet h3 { font-family: var(--display); font-size: 46px; line-height: 1; }
-      .pr-sheet .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
-      .pr-stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); margin-top: 20px; }
-      .pr-stats div { padding: 10px 12px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-      .pr-stats div:nth-child(3n) { border-right: 0; }
-      .pr-stats div:nth-child(n+4) { border-bottom: 0; }
-      .pr-stats strong { display: block; font-family: var(--display); font-size: 30px; line-height: 1; }
-      .pr-stats span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
-      .pr-tape { display: flex; height: 34px; margin-top: 18px; border: 1.5px solid var(--ink); }
-      .pr-tape i { display: block; height: 100%; }
-      .pr-tape .w { background: var(--ink); }
-      .pr-tape .r { background: repeating-linear-gradient(-45deg, #cfc7b6 0 5px, #fffdf7 5px 10px); }
-      .pr-rows { margin-top: 16px; font-family: var(--mono); font-size: 12px; }
-      .pr-rows div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #d9d1bf; }
-      .pr-rows b { font-weight: 600; }
-      .pr-emerg { margin-top: 18px; border: 1.5px solid var(--ink); padding: 12px 14px; }
-      .pr-emerg h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
-      .pr-emerg p { font-size: 12.5px; margin-top: 6px; line-height: 1.35; }
-      .pr-emerg .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-      .pr-emerg .steps b { display: block; font-family: var(--display); font-size: 20px; }
-      .pr-emerg .steps span { font-size: 10.5px; color: var(--muted); }
-      .pr-msg { position: absolute; left: 64px; top: 392px; width: 600px; background: #fffdf7; border: 2px solid var(--ink); padding: 22px 24px; box-shadow: 10px 10px 0 rgba(23,21,15,0.12); }
-      .pr-msg .who { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
-      .pr-msg p { font-size: 17px; line-height: 1.45; margin-top: 10px; }
-      .pr-msg .copied { display: inline-block; margin-top: 14px; background: var(--teal); color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; padding: 6px 10px; text-transform: uppercase; }
-      .pr-msg .copied::after { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #9fe0c6; margin-left: 8px; vertical-align: middle; animation: blink 1.2s infinite; }
-
-      /* ---------- end ---------- */
-      .e-wrap { position: absolute; inset: 0; background: var(--ink); color: var(--paper); overflow: hidden; }
-      .e-glow { position: absolute; width: 1200px; height: 1200px; border-radius: 50%; left: 200px; top: -500px; background: radial-gradient(circle, rgba(243,195,59,0.28), rgba(243,195,59,0) 60%); animation: pulse 6s ease-in-out infinite; }
-      .e-word { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-family: var(--display); font-size: 260px; line-height: 0.86; letter-spacing: -0.02em; }
-      .e-word i { font-style: normal; color: var(--accent); }
-      .e-line { position: absolute; left: 0; right: 0; top: 510px; text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -0.02em; opacity: 0; }
-      .e-line b { color: var(--safety); font-weight: 600; }
-      .e-sub { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-family: var(--mono); font-size: 15px; letter-spacing: 0.24em; color: #cfc7b6; text-transform: uppercase; opacity: 0; }
-      .e-chips { position: absolute; left: 0; right: 0; top: 680px; display: flex; justify-content: center; gap: 14px; opacity: 0; }
-      .e-chips span { border: 1px solid rgba(242,237,226,0.35); padding: 8px 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
-
-      /* ---------- ticker ---------- */
-      .ticker { position: absolute; left: 0; right: 0; bottom: 46px; height: 38px; background: var(--safety); color: var(--ink); overflow: hidden; z-index: 25; border-top: 2px solid var(--ink); display: flex; align-items: center; }
-      .ticker-track { display: flex; gap: 0; white-space: nowrap; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1; animation: ticker 44s linear infinite; }
-      .ticker-track span { padding: 0 26px; }
-      @keyframes ticker { to { transform: translateX(-50%); } }
+      .paperdots { background-image: radial-gradient(rgba(20, 18, 13, 0.14) 1.5px, transparent 1.6px); background-size: 32px 32px; }
+      .kick { position: absolute; left: 96px; top: 72px; display: flex; align-items: center; gap: 16px; font-size: 21px; letter-spacing: 0.24em; text-transform: uppercase; }
+      .kick i { width: 14px; height: 14px; background: var(--orange); display: block; }
+      .pb-chip { font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); border: 2px solid rgba(243, 195, 59, 0.55); padding: 24px 42px; border-radius: 999px; display: flex; align-items: center; gap: 20px; }
+      .pb-chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); display: block; }
+      .pr-li { display: flex; align-items: center; gap: 16px; font-size: 21px; letter-spacing: 0.14em; color: rgba(20, 18, 13, 0.82); }
+      .pr-li i { width: 14px; height: 14px; background: var(--orange); display: block; flex: none; }
+      .cl-chip { font-size: 24px; letter-spacing: 0.2em; color: var(--cream); border: 2px solid rgba(246, 240, 228, 0.32); padding: 14px 28px; border-radius: 999px; }
     </style>
   </head>
   <body>
-    <div class="stage" id="stage">
-      <div class="bed">
-        <div class="bed-grid"></div>
-        <div class="bed-warm"></div>
-        <div class="bed-grain"></div>
-        <div class="bed-sweep"></div>
-      </div>
-      <div class="stripes"></div>
-      <div class="top"><span>Shade / field heat docket</span><span>GenHacks 2026 · no. 001</span></div>
+    <div id="stage"></div>
+    <script>
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lin = (t, a, b) => clamp((t - a) / (b - a));
+      const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+      const easeIn = (t) => Math.pow(clamp(t), 3);
+      const easeIO = (t) => {
+        t = clamp(t);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+      const rise = (node, p, dy = 40, sc = 1) => {
+        const e = easeOut(p);
+        node.style.opacity = clamp(p).toFixed(3);
+        node.style.transform = `translateY(${((1 - e) * dy).toFixed(2)}px) scale(${(sc + (1 - sc) * e).toFixed(4)})`;
+      };
+      const $ = (id) => document.getElementById(id);
+      const stage = document.getElementById('stage');
+      const SVG = 'http://www.w3.org/2000/svg';
+      const svgEl = (tag, attrs, parent) => {
+        const n = document.createElementNS(SVG, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      };
 
-      <section class="card" id="title">
-        <div class="t-sun"><div class="arc"></div><div class="orb"></div></div>
-        <p class="t-kicker">A field film for hot work</p>
-        <h1 class="t-word">SHADE<i>.</i></h1>
-        <div class="t-rule" id="t-rule"></div>
-        <p class="t-line a" id="t-a">A heat plan,</p>
-        <p class="t-line b" id="t-b">not a heat warning.</p>
-        <p class="t-sub" id="t-sub">Built for the people who work in it.</p>
-        <div class="t-card" id="t-card">
-          <header><span>Shift card</span><span>08:00–16:00</span></header>
-          <div class="t-grid">
-            <div><strong class="hot" id="t-n1">0 h 00</strong><span>on the clock</span></div>
-            <div><strong id="t-n2">0 h 00</strong><span>in shade</span></div>
-            <div><strong id="t-n3">0</strong><span>breaks</span></div>
-            <div><strong id="t-n4">0.0 L</strong><span>water</span></div>
-          </div>
-          <div class="t-meter"><i id="t-fill"></i></div>
-          <p class="t-foot">Moderate work · 8 h · in sun · 28.0 °C limit</p>
-        </div>
-      </section>
+      build();
 
-      <section class="card" id="problem">
-        <div class="p-wrap">
-          <div class="p-glow"></div>
-          <div class="p-heat" id="p-heat"></div>
-          <p class="p-kicker">01 / The problem</p>
-          <p class="p-line a" id="p-a">A heat warning</p>
-          <p class="p-line b" id="p-b">says it is hot.</p>
-          <p class="p-line c" id="p-c">It does not say what to do.</p>
-          <p class="p-small" id="p-small">Toronto · 23 June 2025 · 36 °C peak air · “feels like 41”</p>
-          <div class="p-therm" id="p-therm">
-            <div class="tube"><div class="fill" id="p-fill"></div></div>
-            <div class="bulb"></div>
-            <div class="tick" style="top:60px"></div><div class="val" style="top:53px">40°</div>
-            <div class="tick" style="top:160px"></div><div class="val" style="top:153px">35°</div>
-            <div class="tick" style="top:260px"></div><div class="val" style="top:253px">30°</div>
-            <div class="tick" style="top:360px"></div><div class="val" style="top:353px">25°</div>
-            <div class="now" id="p-now">0°</div>
-          </div>
-        </div>
-      </section>
+      function build() {
+        stage.innerHTML = '';
+        const scene = new URLSearchParams(location.search).get('scene') || 'hook';
+        const makers = { hook: hookScene, problem: problemScene, idea: ideaScene, print: printScene, close: closeScene };
+        const seek = (makers[scene] || makers.hook)();
+        window.__seek = (t) => seek(t);
+      }
 
-      <section class="card" id="print">
-        <p class="pr-kicker">05 / Take it to site</p>
-        <h2 class="pr-title">One page.<br />Every break.<br />Every cup.</h2>
-        <div class="pr-msg" id="pr-msg">
-          <span class="who">Crew message</span>
-          <p>Heat plan for today, 08:00–16:00. Work 3 h 20, rest 4 h 40 in shade. First break 10:35, 25 min. 2.5 L of water each. Stop work if anyone feels dizzy.</p>
-          <span class="copied">Copied</span>
-        </div>
-        <div class="pr-sheet" id="pr-sheet">
-          <div class="pr-scan"></div>
-          <h3>Heat plan</h3>
-          <p class="sub">Shade / shift docket · Toronto · Mon, 23 Jun 2025</p>
-          <div class="pr-stats">
-            <div><strong>3 h 20</strong><span>on the clock</span></div>
-            <div><strong>4 h 40</strong><span>in shade</span></div>
-            <div><strong>30.3 °C</strong><span>peak WBGT</span></div>
-            <div><strong>28.0 °C</strong><span>your limit</span></div>
-            <div><strong>2.5 L</strong><span>water each</span></div>
-            <div><strong>6</strong><span>breaks</span></div>
+      /* ---------------------------------------------------------------- HOOK */
+      function hookScene() {
+        stage.innerHTML = `
+        <div class="scene" id="s-hook">
+          <div class="layer darkbg"></div>
+          <div class="layer dots" style="opacity:.8"></div>
+          <div id="hk-glow" style="position:absolute;width:1400px;height:1400px;border-radius:50%;left:1050px;top:-460px;background:radial-gradient(circle, rgba(243,195,59,.26), rgba(224,73,28,.15) 40%, transparent 68%);"></div>
+          <div class="kick mono" style="color:var(--amber)"><i></i>Toronto · 23 June 2025</div>
+          <div class="mono" style="position:absolute;right:96px;top:72px;font-size:19px;letter-spacing:.24em;color:rgba(246,240,228,.5);text-transform:uppercase">Field heat docket</div>
+
+          <div id="hk-intro" style="position:absolute;left:96px;top:360px">
+            <div class="mono" id="hk-k1" style="font-size:24px;letter-spacing:.28em;color:var(--amber);margin-bottom:24px">EVERY HOT MORNING</div>
+            <div id="hk-k2" style="font-size:76px;color:var(--cream);letter-spacing:-.012em;line-height:1.15">a foreman asks the same question.</div>
           </div>
-          <div class="pr-tape" id="pr-tape"></div>
-          <div class="pr-rows" id="pr-rows"></div>
-          <div class="pr-emerg">
-            <h4>If someone goes down</h4>
-            <p>Heat stroke: confusion, slurred speech, a seizure, fainting, or a body temperature above 40 °C. Call emergency services. Do not wait for the ambulance to start cooling.</p>
-            <div class="steps">
-              <div><b>Call.</b><span>Say “heat stroke”. Give the site address.</span></div>
-              <div><b>Move.</b><span>Out of the sun, into shade.</span></div>
-              <div><b>Cool.</b><span>Water and fan. Ice at the neck.</span></div>
-              <div><b>Stay.</b><span>Keep cooling until help arrives.</span></div>
+
+          <div id="hk-fore" style="position:absolute;left:96px;top:210px;width:1728px;height:700px">
+            <div id="hk-will" class="anton" style="position:absolute;left:0;top:60px;font-size:108px;color:rgba(246,240,228,.4)">Will it be hot?</div>
+            <div id="hk-strike" style="position:absolute;left:-10px;top:146px;height:9px;width:700px;background:var(--orange);transform-origin:left center"></div>
+            <div id="hk-feels" style="position:absolute;left:0;top:236px">
+              <div class="mono" style="font-size:25px;letter-spacing:.28em;color:var(--amber);margin-bottom:4px">FEELS LIKE · 14:00</div>
+              <div class="anton" id="hk-num" style="font-size:350px;line-height:.95;color:var(--cream)">28°</div>
+            </div>
+            <div id="hk-verdict" class="mono" style="position:absolute;right:10px;bottom:30px;text-align:right;font-size:24px;letter-spacing:.2em;color:rgba(246,240,228,.55);line-height:2">THE FORECAST ALREADY<br>ANSWERED THAT.</div>
+          </div>
+
+          <div id="hk-big" style="position:absolute;left:96px;top:250px">
+            <div class="anton hk-l" id="hk-b1" style="font-size:178px;line-height:.98;color:var(--cream)">WHAT CAN WE</div>
+            <div class="anton hk-l" id="hk-b2" style="font-size:178px;line-height:.98;color:var(--cream)">ACTUALLY DO</div>
+            <div class="anton hk-l" id="hk-b3" style="font-size:178px;line-height:.98;color:var(--orange)">TODAY?</div>
+          </div>
+
+          <div id="hk-logo" style="position:absolute;left:0;right:0;top:250px;text-align:center">
+            <div class="mono" id="hk-lk" style="font-size:22px;letter-spacing:.3em;color:var(--amber);margin-bottom:14px">GENHACKS 2026 · HEALTHCARE &amp; ENVIRONMENTAL</div>
+            <div class="anton" id="hk-word" style="font-size:340px;line-height:1;color:var(--cream)">SHADE<span style="color:var(--orange)">.</span></div>
+            <div id="hk-tag" style="font-size:58px;color:rgba(246,240,228,.9);margin-top:-10px">A heat plan, not a heat warning.</div>
+          </div>
+        </div>`;
+
+        const g = $('hk-glow'), k1 = $('hk-k1'), k2 = $('hk-k2'), will = $('hk-will'), strike = $('hk-strike');
+        const feels = $('hk-feels'), num = $('hk-num'), verdict = $('hk-verdict'), big = $('hk-big');
+        const b1 = $('hk-b1'), b2 = $('hk-b2'), b3 = $('hk-b3'), logo = $('hk-logo'), lk = $('hk-lk'), word = $('hk-word'), tag = $('hk-tag');
+
+        return (t) => {
+          g.style.transform = `translate(${Math.sin(t * 0.24) * 46}px, ${Math.cos(t * 0.19) * 26}px) scale(${1 + 0.04 * Math.sin(t * 0.32)})`;
+
+          const out1 = 1 - lin(t, 3.2, 3.8);
+          rise(k1, lin(t, 0.6, 1.2) * out1, 26);
+          rise(k2, lin(t, 0.95, 1.55) * out1, 34);
+
+          const out2 = 1 - lin(t, 8.0, 8.6);
+          will.style.opacity = (lin(t, 3.4, 4.0) * out2).toFixed(3);
+          strike.style.transform = `scaleX(${easeIO(lin(t, 4.5, 5.2)).toFixed(4)})`;
+          strike.style.opacity = (lin(t, 4.4, 4.6) * out2).toFixed(3);
+          rise(feels, lin(t, 4.9, 5.5) * out2, 30);
+          const val = Math.round(28 + 13 * easeOut(lin(t, 5.0, 6.9)));
+          num.textContent = `${val}°`;
+          verdict.style.opacity = (lin(t, 5.6, 6.2) * out2).toFixed(3);
+
+          const out3 = 1 - lin(t, 11.7, 12.3);
+          rise(b1, lin(t, 8.15, 8.75) * out3, 70);
+          rise(b2, lin(t, 8.5, 9.1) * out3, 70);
+          rise(b3, lin(t, 8.85, 9.45) * out3, 70);
+          big.style.opacity = big.style.opacity;
+
+          const pin = lin(t, 12.25, 12.85);
+          logo.style.opacity = clamp(pin).toFixed(3);
+          lk.style.opacity = lin(t, 12.4, 12.95).toFixed(3);
+          const we = easeOut(lin(t, 12.3, 13.1));
+          word.style.transform = `scale(${(0.93 + 0.07 * we).toFixed(4)})`;
+          word.style.opacity = clamp(pin).toFixed(3);
+          rise(tag, lin(t, 12.85, 13.45), 26);
+        };
+      }
+
+      /* ------------------------------------------------------------- PROBLEM */
+      function problemScene() {
+        stage.innerHTML = `
+        <div class="scene" id="s-problem">
+          <div class="layer" style="background: radial-gradient(1000px 800px at 16% 14%, rgba(224,73,28,.2), transparent 60%), radial-gradient(800px 600px at 96% 92%, rgba(243,195,59,.06), transparent 60%), var(--dark)"></div>
+          <div class="layer dots" style="opacity:.8"></div>
+          <div class="kick mono" style="color:var(--amber)"><i></i>The problem</div>
+
+          <div id="pb-statement" style="position:absolute;left:96px;top:150px">
+            <div class="anton pb-l" id="pb-1" style="font-size:154px;line-height:.94;color:var(--cream)">HEAT IS THE</div>
+            <div class="anton pb-l" id="pb-2" style="font-size:154px;line-height:.94;color:var(--orange)">DEADLIEST</div>
+            <div class="anton pb-l" id="pb-3" style="font-size:154px;line-height:.94;color:var(--cream)">WEATHER HAZARD</div>
+            <div id="pb-sub" style="font-size:46px;color:rgba(246,240,228,.7);margin-top:24px">in many countries.</div>
+          </div>
+
+          <div id="pb-therm" style="position:absolute;left:1350px;top:150px;width:480px;height:830px;opacity:0">
+            <svg viewBox="0 0 480 820" width="480" height="820">
+              <g stroke="rgba(246,240,228,.4)" stroke-width="2">
+                <line x1="200" y1="600" x2="238" y2="600"/><line x1="200" y1="480" x2="238" y2="480"/><line x1="200" y1="360" x2="238" y2="360"/><line x1="200" y1="240" x2="238" y2="240"/><line x1="200" y1="120" x2="238" y2="120"/>
+              </g>
+              <g font-family="Plex Mono" font-size="20" fill="rgba(246,240,228,.55)" text-anchor="end">
+                <text x="188" y="607">20</text><text x="188" y="487">25</text><text x="188" y="367">30</text><text x="188" y="247">35</text><text x="188" y="127">40</text>
+              </g>
+              <rect x="252" y="40" width="44" height="640" rx="22" fill="rgba(246,240,228,.06)" stroke="rgba(246,240,228,.55)" stroke-width="3"/>
+              <clipPath id="tclip"><rect x="252" y="40" width="44" height="640" rx="22"/></clipPath>
+              <g clip-path="url(#tclip)"><rect id="pb-tmerc" x="258" y="504" width="32" height="220" rx="16" fill="#e0491c"/></g>
+              <circle cx="274" cy="690" r="64" fill="#e0491c" stroke="rgba(246,240,228,.55)" stroke-width="3"/>
+              <circle cx="252" cy="672" r="14" fill="rgba(246,240,228,.24)"/>
+              <text x="300" y="34" font-family="Plex Mono" font-size="19" fill="rgba(246,240,228,.55)" letter-spacing="3">°C</text>
+            </svg>
+            <div id="pb-tval" class="anton" style="position:absolute;left:0;top:722px;font-size:112px;line-height:1;color:var(--cream)">24°</div>
+          </div>
+
+                      <div id="pb-people" style="position:absolute;left:96px;top:168px;width:1728px">
+            <div id="pb-pl" style="font-size:70px;font-weight:600;color:var(--cream);letter-spacing:-.012em">And the people who face it can’t stay home.</div>
+            <div id="pb-chips" style="display:flex;flex-wrap:wrap;gap:30px;margin-top:72px;max-width:1728px">
+              <div class="pb-chip mono"><i></i>Construction crews</div>
+              <div class="pb-chip mono"><i></i>Farm workers</div>
+              <div class="pb-chip mono"><i></i>Kitchen staff</div>
+              <div class="pb-chip mono"><i></i>Delivery riders</div>
+              <div class="pb-chip mono"><i></i>School sports teams</div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="card" id="end">
-        <div class="e-wrap">
-          <div class="e-glow"></div>
-          <h2 class="e-word">SHADE<i>.</i></h2>
-          <p class="e-line" id="e-line">A heat plan, <b>not a heat warning.</b></p>
-          <p class="e-sub" id="e-sub">For the people who cannot stay home.</p>
-          <div class="e-chips" id="e-chips">
-            <span>Estimated WBGT</span><span>ACGIH limits</span><span>One-page card</span><span>No account</span>
+          <div id="pb-warning" style="position:absolute;left:96px;top:230px;width:1728px">
+            <div class="anton" id="pb-w" style="font-size:318px;line-height:1;color:transparent;-webkit-text-stroke:4px var(--amber);letter-spacing:.01em">WARNING</div>
+            <div id="pb-3w" class="mono" style="display:flex;gap:34px;font-size:36px;letter-spacing:.2em;color:var(--cream);margin-top:10px">
+              <span id="pb-wa">A NUMBER</span><span style="color:var(--orange)">/</span><span id="pb-wb">A COLOUR</span><span style="color:var(--orange)">/</span><span id="pb-wc">A HEADLINE</span>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
-      <div class="bar"><span><span class="dot"></span><b id="bar-num">00</b> / <span id="bar-label">The film</span></span><span id="bar-right">Toronto · 23 Jun 2025 · 36 °C peak air</span></div>
-    </div>
+          <div id="pb-ask" style="position:absolute;left:96px;top:150px;width:1728px">
+            <div class="mono" id="pb-k" style="font-size:27px;letter-spacing:.28em;color:var(--amber);margin-bottom:30px">NOBODY TELLS THEM</div>
+            <div class="anton pb-row" id="pb-r1" style="font-size:128px;line-height:1.12;color:var(--cream)">WHEN TO WORK.</div>
+            <div class="anton pb-row" id="pb-r2" style="font-size:128px;line-height:1.12;color:var(--cream)">WHEN TO REST.</div>
+            <div class="anton pb-row" id="pb-r3" style="font-size:128px;line-height:1.12;color:var(--orange)">HOW MUCH WATER TO BRING.</div>
+          </div>
 
-    <script>
-      const params = new URLSearchParams(location.search);
-      const card = params.get('card') || 'title';
-      const manual = params.get('manual') === '1';
-      const hold = params.get('hold') === '1';
-      const dur = Number(params.get('dur') || 0);
-      const LABELS = { title: ['00', 'The film'], problem: ['01', 'The problem'], print: ['05', 'The output'], end: ['06', 'Shade'] };
-      const TICKER = {
-        title: '36 °C peak air · feels like 41 · 08:00–16:00 · moderate work · in sun',
-        problem: 'A warning is a number · a plan is a decision · break here · rest this long · stop then',
-        print: 'One page · every break · every cup · crew message · print card · works without a phone',
-        end: 'Estimated WBGT · ACGIH limits · one-page card · no account · no API key',
-      };
-      document.querySelectorAll('.card').forEach((el) => el.classList.toggle('on', el.id === card));
-      const [num, label] = LABELS[card] || LABELS.title;
-      document.getElementById('bar-num').textContent = num;
-      document.getElementById('bar-label').textContent = label;
-      const tick = document.getElementById('ticker');
-      const line = TICKER[card] || TICKER.title;
-      tick.innerHTML = `<span>${line}</span><span>${line}</span><span>${line}</span><span>${line}</span>`;
+          <div id="pb-ticker" style="position:absolute;left:0;right:0;bottom:0;height:92px;border-top:1px solid rgba(246,240,228,.14);overflow:hidden;display:flex;align-items:center;opacity:0">
+            <div id="pb-tick" class="mono" style="white-space:nowrap;font-size:30px;letter-spacing:.26em;color:rgba(246,240,228,.34);text-transform:uppercase">Heat advisory · Feels like 41 °C · Extreme heat warning · High humidity · Heat advisory · Feels like 41 °C · Extreme heat warning · High humidity · Heat advisory · Feels like 41 °C · Extreme heat warning · High humidity · Heat advisory · Feels like 41 °C · Extreme heat warning · High humidity · Heat advisory · Feels like 41 °C · Extreme heat warning · High humidity · Heat advisory · Feels like 41 °C</div>
+          </div>
+        </div>`;
 
-      const $ = (id) => document.getElementById(id);
-      const anims = [];
-      function at(ms, fn) { anims.push({ ms, fn }); }
-      function play() {
-        anims.sort((a, b) => a.ms - b.ms);
-        anims.forEach(({ ms, fn }) => setTimeout(fn, ms));
+        const p1 = $('pb-1'), p2 = $('pb-2'), p3 = $('pb-3'), sub = $('pb-sub'), statement = $('pb-statement');
+        const pl = $('pb-pl'), chips = [...$('pb-chips').children], people = $('pb-people');
+        const w = $('pb-w'), wa = $('pb-wa'), wb = $('pb-wb'), wc = $('pb-wc'), warning = $('pb-warning'), w3 = $('pb-3w');
+        const k = $('pb-k'), r1 = $('pb-r1'), r2 = $('pb-r2'), r3 = $('pb-r3'), ask = $('pb-ask');
+        const therm = $('pb-therm'), tmerc = $('pb-tmerc'), tval = $('pb-tval');
+        const ticker = $('pb-ticker'), tick = $('pb-tick');
+
+        return (t) => {
+          const os = 1 - lin(t, 4.2, 4.9);
+          rise(p1, lin(t, 0.8, 1.4) * os, 90);
+          rise(p2, lin(t, 1.2, 1.8) * os, 90);
+          rise(p3, lin(t, 1.6, 2.2) * os, 90);
+          rise(sub, lin(t, 2.2, 2.9) * os, 30);
+          statement.style.display = t < 5.0 ? 'block' : 'none';
+          therm.style.opacity = (lin(t, 0.9, 1.5) * os).toFixed(3);
+          const temp = 24 + 17 * easeOut(lin(t, 1.2, 3.8));
+          const top = 600 - (temp - 20) * 24;
+          tmerc.setAttribute('y', top.toFixed(1));
+          tmerc.setAttribute('height', (720 - top).toFixed(1));
+          tval.textContent = `${Math.round(temp)}°`;
+          ticker.style.opacity = lin(t, 4.3, 5.0).toFixed(3);
+          tick.style.transform = `translateX(${(-(t - 4.0) * 150).toFixed(1)}px)`;
+
+          const op = 1 - lin(t, 12.7, 13.3);
+          people.style.display = t > 4.3 && t < 13.4 ? 'block' : 'none';
+          rise(pl, lin(t, 4.5, 5.2) * op, 40);
+          const ct = [7.3, 8.3, 9.3, 10.3, 11.4];
+          chips.forEach((c, i) => rise(c, lin(t, ct[i], ct[i] + 0.55) * op, 30, 0.94));
+
+          warning.style.display = t > 13.3 && t < 18.1 ? 'block' : 'none';
+          const ow = 1 - lin(t, 17.4, 18.0);
+          const we = easeOut(lin(t, 13.5, 14.2));
+          w.style.opacity = (lin(t, 13.5, 14.2) * ow).toFixed(3);
+          w.style.transform = `scale(${(1.04 - 0.04 * we).toFixed(4)})`;
+          rise(wa, lin(t, 15.5, 16.0) * ow, 22);
+          rise(wb, lin(t, 16.1, 16.6) * ow, 22);
+          rise(wc, lin(t, 16.7, 17.2) * ow, 22);
+          w3.style.opacity = lin(t, 15.4, 15.7).toFixed(3);
+
+          ask.style.display = t > 17.7 ? 'block' : 'none';
+          const oa = 1 - lin(t, 23.0, 23.6);
+          rise(k, lin(t, 17.9, 18.4) * oa, 26);
+          rise(r1, lin(t, 18.5, 19.1) * oa, 56);
+          rise(r2, lin(t, 19.6, 20.2) * oa, 56);
+          rise(r3, lin(t, 20.8, 21.4) * oa, 56);
+        };
       }
-      function rise(el, delay, dist = 26, durMs = 620) {
-        el.style.opacity = '0';
-        el.style.transform = `translateY(${dist}px)`;
-        el.style.transition = `opacity ${durMs}ms ease, transform ${durMs}ms cubic-bezier(.2,.8,.2,1)`;
-        at(delay, () => { el.style.opacity = '1'; el.style.transform = 'none'; });
-      }
-      function wipe(el, delay, durMs = 700) {
-        el.style.width = '0px';
-        el.style.transition = `width ${durMs}ms cubic-bezier(.4,0,.2,1)`;
-        at(delay, () => { el.style.width = '520px'; });
-      }
-      function count(el, from, to, ms, fmt, delay) {
-        at(delay, () => {
-          const t0 = performance.now();
-          const step = () => {
-            const p = Math.min(1, (performance.now() - t0) / ms);
-            const e = 1 - Math.pow(1 - p, 3);
-            el.textContent = fmt(from + (to - from) * e);
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
+
+      /* ---------------------------------------------------------------- IDEA */
+      function ideaScene() {
+        stage.innerHTML = `
+        <div class="scene" id="s-idea">
+          <div class="layer paperbg"></div>
+          <div class="layer paperdots" style="opacity:.9"></div>
+          <div class="kick mono" style="color:rgba(20,18,13,.55)"><i></i>The idea</div>
+          <div class="anton" id="id-word" style="position:absolute;left:96px;top:106px;font-size:196px;line-height:1;color:var(--ink)">SHADE<span style="color:var(--orange)">.</span></div>
+          <div id="id-sub" style="position:absolute;left:100px;top:318px;font-size:48px;color:rgba(20,18,13,.78);letter-spacing:-.01em">turns a forecast into a plan.</div>
+
+          <div id="id-panel" style="position:absolute;left:96px;top:420px;width:1728px;height:330px;border:2px solid rgba(20,18,13,.85);background:rgba(255,252,244,.55);opacity:0">
+            <div class="mono" style="position:absolute;left:26px;top:18px;font-size:17px;letter-spacing:.2em;color:rgba(20,18,13,.6);display:flex;gap:12px;align-items:center;z-index:2"><span style="width:10px;height:10px;background:var(--orange);display:block"></span>HEAT LOAD, HOUR BY HOUR</div>
+            <svg viewBox="0 0 1728 330" width="1728" height="330" style="position:absolute;left:0;top:0">
+              <defs>
+                <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(200,57,31,.5)" stroke-width="3"/>
+                </pattern>
+                <clipPath id="cp"><rect id="cp-r" x="0" y="0" width="0" height="330"/></clipPath>
+              </defs>
+              <rect id="id-band" x="700" y="0" width="612" height="330" fill="url(#hatch)" opacity="0"/>
+              <g clip-path="url(#cp)">
+                <path d="M0,248 C180,250 300,270 470,240 C600,215 640,120 830,100 C930,90 1010,86 1090,98 C1240,120 1300,210 1480,225 C1580,233 1660,240 1728,236 L1728,330 L0,330 Z" fill="rgba(224,73,28,.14)"/>
+              </g>
+              <line id="id-limit" x1="0" y1="150" x2="1728" y2="150" stroke="#c8391f" stroke-width="3" stroke-dasharray="12 10"/>
+              <path id="id-curve" d="M0,248 C180,250 300,270 470,240 C600,215 640,120 830,100 C930,90 1010,86 1090,98 C1240,120 1300,210 1480,225 C1580,233 1660,240 1728,236" fill="none" stroke="#14120d" stroke-width="6" stroke-linecap="round"/>
+              <circle id="id-dot" r="12" fill="#e0491c" stroke="#fbf7ee" stroke-width="5" opacity="0"/>
+            </svg>
+            <div class="mono" id="id-limlbl" style="position:absolute;right:22px;top:128px;font-size:17px;letter-spacing:.12em;color:var(--red);background:rgba(250,246,236,.92);padding:2px 9px;z-index:2">28.0 °C LIMIT</div>
+          </div>
+
+          <div id="id-tapewrap" style="position:absolute;left:96px;top:806px;width:1728px">
+            <div class="mono" id="id-tk" style="font-size:21px;letter-spacing:.24em;color:var(--orange);margin-bottom:14px">EVERY BREAK ON THE CLOCK</div>
+            <div id="id-tape" style="position:relative;height:70px;border:2px solid var(--ink);background:rgba(255,252,244,.6);overflow:hidden;display:flex"></div>
+            <div class="mono" style="display:flex;justify-content:space-between;align-items:center;font-size:18px;letter-spacing:.14em;color:rgba(20,18,13,.65);margin-top:14px">
+              <span>08:00</span><span id="id-sum" style="color:var(--ink);font-weight:500">3 H 20 ON THE CLOCK · 4 H 40 IN SHADE · 6 BREAKS</span><span>16:00</span>
+            </div>
+          </div>
+        </div>`;
+
+        const word = $('id-word'), sub = $('id-sub'), panel = $('id-panel'), curve = $('id-curve'), limit = $('id-limit');
+        const cpR = $('cp-r'), band = $('id-band'), dot = $('id-dot'), limlbl = $('id-limlbl');
+        const tk = $('id-tk'), tape = $('id-tape'), sum = $('id-sum');
+        const L = curve.getTotalLength();
+        curve.style.strokeDasharray = `${L}`;
+        curve.style.strokeDashoffset = `${L}`;
+
+        // Segments of the 08:00–16:00 shift, from the real break list.
+        const seq = [['w', 155], ['s', 25], ['w', 20], ['s', 40], ['w', 10], ['s', 50], ['w', 5], ['s', 55], ['w', 5], ['s', 55], ['w', 5], ['s', 55]];
+        const pxPerMin = 1724 / 480;
+        const dots = [];
+        let acc = 0;
+        seq.forEach(([kind, mins]) => {
+          const d = document.createElement('div');
+          d.style.cssText = `height:100%;flex:none;width:${(mins * pxPerMin).toFixed(2)}px;${kind === 'w' ? 'background:var(--orange)' : 'background:repeating-linear-gradient(135deg, #14120d 0 9px, #2a261d 9px 18px)'}`;
+          tape.appendChild(d);
+          if (kind === 's') {
+            const b = document.createElement('div');
+            b.style.cssText = `position:absolute;left:${(acc * pxPerMin - 9).toFixed(2)}px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--amber);border:3px solid #14120d;transform:scale(0);z-index:3`;
+            tape.appendChild(b);
+            dots.push(b);
+          }
+          acc += mins;
         });
+
+        return (t) => {
+          rise(word, lin(t, 0.8, 1.5), 46);
+          rise(sub, lin(t, 1.7, 2.3), 30);
+          panel.style.opacity = lin(t, 2.1, 2.7).toFixed(3);
+          panel.style.transform = `translateY(${((1 - easeOut(lin(t, 2.1, 2.7))) * 30).toFixed(2)}px)`;
+
+          const p = easeIO(lin(t, 3.6, 7.0));
+          curve.style.strokeDashoffset = `${(L * (1 - p)).toFixed(2)}`;
+          cpR.setAttribute('width', (p * 1728).toFixed(1));
+          limit.style.opacity = lin(t, 5.8, 6.4).toFixed(3);
+          band.style.opacity = (lin(t, 6.7, 7.4) * 0.85).toFixed(3);
+          limlbl.style.opacity = lin(t, 6.0, 6.6).toFixed(3);
+          const dvis = Math.min(lin(t, 3.7, 4.1), 1 - lin(t, 6.9, 7.3));
+          dot.style.opacity = dvis.toFixed(3);
+          if (p > 0.001) {
+            const pt = curve.getPointAtLength(L * p);
+            dot.setAttribute('cx', pt.x.toFixed(1));
+            dot.setAttribute('cy', pt.y.toFixed(1));
+          }
+
+          tk.style.opacity = lin(t, 8.0, 8.5).toFixed(3);
+          const tp = easeIO(lin(t, 8.3, 11.0));
+          tape.style.clipPath = `inset(0 ${((1 - tp) * 100).toFixed(2)}% 0 0)`;
+          dots.forEach((b, i) => {
+            const q = easeOut(lin(t, 11.15 + i * 0.17, 11.15 + i * 0.17 + 0.35));
+            b.style.transform = `scale(${q.toFixed(3)})`;
+          });
+          sum.style.opacity = lin(t, 11.4, 11.9).toFixed(3);
+        };
       }
 
-      if (card === 'title') {
-        const word = document.querySelector('.t-word');
-        word.style.opacity = '0';
-        word.style.transform = 'translateY(30px) scale(0.98)';
-        word.style.transition = 'opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1)';
-        at(80, () => { word.style.opacity = '1'; word.style.transform = 'none'; });
-        wipe($('t-rule'), 520, 760);
-        rise($('t-a'), 760);
-        rise($('t-b'), 980);
-        rise($('t-sub'), 1300);
-        const tc = $('t-card');
-        tc.style.transition = 'opacity 520ms ease, transform 820ms cubic-bezier(.2,.8,.2,1)';
-        at(600, () => { tc.style.opacity = '1'; tc.style.transform = 'rotate(-2.4deg) translateY(0)'; });
-        count($('t-n1'), 0, 200, 1100, (v) => `${Math.floor(v / 60)} h ${String(Math.round(v % 60)).padStart(2, '0')}`, 900);
-        count($('t-n2'), 0, 280, 1200, (v) => `${Math.floor(v / 60)} h ${String(Math.round(v % 60)).padStart(2, '0')}`, 1050);
-        count($('t-n3'), 0, 6, 900, (v) => `${Math.round(v)}`, 1200);
-        count($('t-n4'), 0, 2.5, 1000, (v) => `${v.toFixed(1)} L`, 1350);
-        $('t-fill').style.transition = 'width 1100ms cubic-bezier(.4,0,.2,1)';
-        at(1500, () => { $('t-fill').style.width = '62%'; });
-      }
-
-      if (card === 'problem') {
-        const heat = $('p-heat');
-        for (let i = 0; i < 26; i += 1) {
-          const bar = document.createElement('i');
-          bar.style.left = `${40 + i * 58}px`;
-          bar.style.animationDelay = `${(i % 9) * 0.42}s`;
-          bar.style.animationDuration = `${3.6 + (i % 5) * 0.5}s`;
-          heat.appendChild(bar);
-        }
-        rise($('p-a'), 60, 30);
-        rise($('p-b'), 300, 30);
-        rise($('p-c'), 620, 34, 700);
-        rise($('p-small'), 1000);
-        const th = $('p-therm');
-        th.style.opacity = '0';
-        th.style.transition = 'opacity 500ms ease';
-        at(200, () => { th.style.opacity = '1'; });
-        $('p-fill').style.transition = 'height 2200ms cubic-bezier(.4,0,.2,1)';
-        at(400, () => { $('p-fill').style.height = '78%'; });
-        count($('p-now'), 24, 41, 2400, (v) => `${Math.round(v)}°`, 400);
-      }
-
-      if (card === 'print') {
-        rise($('pr-msg'), 60, 24);
-        const sheet = $('pr-sheet');
-        sheet.style.opacity = '0';
-        sheet.style.transform = 'translateY(40px) rotate(1.2deg)';
-        sheet.style.transition = 'opacity 500ms ease, transform 800ms cubic-bezier(.2,.8,.2,1)';
-        at(240, () => { sheet.style.opacity = '1'; sheet.style.transform = 'rotate(1.2deg)'; });
-        const tape = $('pr-tape');
-        const blocks = [['w', 30], ['r', 8], ['w', 9], ['r', 11], ['w', 6], ['r', 12], ['w', 4], ['r', 20]];
-        blocks.forEach(([kind, width], i) => {
-          const el = document.createElement('i');
-          el.className = kind;
-          el.style.width = '0%';
-          el.style.transition = 'width 420ms ease';
-          tape.appendChild(el);
-          at(900 + i * 90, () => { el.style.width = `${width}%`; });
-        });
+      /* --------------------------------------------------------------- PRINT */
+      function printScene() {
         const rows = [
-          ['10:35–11:00', '25 min · 250 ml'],
-          ['11:20–12:00', '40 min · 250 ml'],
-          ['12:10–13:00', '50 min · 250 ml'],
-          ['13:05–14:00', '55 min · 250 ml'],
-          ['14:05–15:00', '55 min · 250 ml'],
-          ['15:05–16:00', '55 min · 250 ml'],
+          ['10:35–11:00', '25 min in shade · 250 ml'],
+          ['11:20–12:00', '40 min in shade · 250 ml'],
+          ['12:10–13:00', '50 min in shade · 250 ml'],
+          ['13:05–14:00', '55 min in shade · 250 ml'],
+          ['14:05–15:00', '55 min in shade · 250 ml'],
+          ['15:05–16:00', '55 min in shade · 250 ml'],
         ];
-        rows.forEach(([when, what], i) => {
-          const row = document.createElement('div');
-          row.innerHTML = `<b>${when}</b><span>${what}</span>`;
-          row.style.opacity = '0';
-          row.style.transition = 'opacity 300ms ease';
-          $('pr-rows').appendChild(row);
-          at(1400 + i * 130, () => { row.style.opacity = '1'; });
-        });
+        const segs = [['w', 155], ['s', 25], ['w', 20], ['s', 40], ['w', 10], ['s', 50], ['w', 5], ['s', 55], ['w', 5], ['s', 55], ['w', 5], ['s', 55]];
+        const pxPerMin = 828 / 480;
+        const tapeHtml = segs
+          .map(([k, m]) => `<div style="height:100%;width:${(m * pxPerMin).toFixed(1)}px;flex:none;${k === 'w' ? 'background:var(--orange)' : 'background:repeating-linear-gradient(135deg,#14120d 0 7px,#2a261d 7px 14px)'}"></div>`)
+          .join('');
+        const rowsHtml = rows
+          .map(([a, b], i) => `<div class="pr-row" id="pr-row-${i}" style="border-top:1px solid rgba(20,18,13,.22);padding-top:9px;opacity:0"><div class="mono" style="font-size:23px;font-weight:500;color:var(--ink);letter-spacing:.02em">${a}</div><div class="mono" style="font-size:16px;color:rgba(20,18,13,.65);margin-top:3px">${b}</div></div>`)
+          .join('');
+
+        stage.innerHTML = `
+        <div class="scene" id="s-print">
+          <div class="layer" style="background: radial-gradient(1100px 800px at 82% 8%, rgba(255,255,255,.62), transparent 60%), radial-gradient(900px 700px at 0% 100%, rgba(224,73,28,.09), transparent 60%), #e9e0ce"></div>
+          <div class="layer paperdots" style="opacity:.75"></div>
+          <div class="kick mono" style="color:rgba(20,18,13,.55)"><i></i>The shift card</div>
+          <div style="position:absolute;left:96px;top:196px;width:690px">
+            <div class="anton" id="pr-h1" style="font-size:162px;line-height:.95;color:var(--ink)">ONE PAGE.</div>
+            <div class="anton" id="pr-h2" style="font-size:162px;line-height:.95;color:var(--ink)">FOR THE <span style="color:var(--orange)">WALL.</span></div>
+            <div id="pr-sub" style="font-size:37px;color:rgba(20,18,13,.75);margin-top:30px;line-height:1.3">Every break, the water, the warning signs.</div>
+            <div id="pr-list" style="margin-top:46px;display:flex;flex-direction:column;gap:20px">
+              <div class="pr-li mono"><i></i>EVERY BREAK, WITH MINUTES AND WATER</div>
+              <div class="pr-li mono"><i></i>WATER FOR THE WHOLE CREW</div>
+              <div class="pr-li mono"><i></i>THE FIRST TEN MINUTES</div>
+            </div>
+          </div>
+
+          <div id="pr-sheetwrap" style="position:absolute;left:886px;top:66px;width:900px;height:988px">
+            <div id="pr-sheet" style="position:absolute;inset:0;background:var(--card);border:1.5px solid rgba(20,18,13,.9);box-shadow:0 50px 90px rgba(20,18,13,.3), 0 8px 20px rgba(20,18,13,.18);overflow:hidden">
+              <div style="height:66px;background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;align-items:center;padding:0 34px">
+                <span class="anton" style="font-size:31px;letter-spacing:.04em">SHADE<span style="color:var(--orange)">.</span><span class="mono" style="font-size:15px;letter-spacing:.24em;color:rgba(246,240,228,.65);margin-left:14px">FIELD HEAT DOCKET</span></span>
+                <span class="mono" style="font-size:16px;letter-spacing:.22em;color:var(--amber)">SHIFT CARD</span>
+              </div>
+              <div style="padding:26px 34px 0">
+                <div class="mono" id="pr-job" style="font-size:17px;letter-spacing:.12em;color:rgba(20,18,13,.72);padding-bottom:15px;border-bottom:2px solid var(--ink)">TORONTO, ON · MON 23 JUN 2025 · 08:00–16:00 · 1 PERSON</div>
+                <div id="pr-stats" style="display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding-top:16px">
+                  <div><div class="anton" style="font-size:116px;line-height:1;color:var(--orange)">3 H 20</div><div class="mono" style="font-size:16px;letter-spacing:.18em;color:rgba(20,18,13,.65)">ON THE CLOCK</div></div>
+                  <div><div class="anton" style="font-size:116px;line-height:1;color:var(--ink)">4 H 40</div><div class="mono" style="font-size:16px;letter-spacing:.18em;color:rgba(20,18,13,.65)">IN SHADE</div></div>
+                  <div style="margin-top:10px"><div class="anton" style="font-size:80px;line-height:1;color:var(--ink)">2.5 L</div><div class="mono" style="font-size:16px;letter-spacing:.18em;color:rgba(20,18,13,.65)">WATER</div></div>
+                  <div style="margin-top:10px"><div class="anton" style="font-size:80px;line-height:1;color:var(--ink)">6</div><div class="mono" style="font-size:16px;letter-spacing:.18em;color:rgba(20,18,13,.65)">BREAKS</div></div>
+                </div>
+                <div id="pr-tape" style="margin-top:18px;height:24px;border:1.5px solid var(--ink);display:flex;overflow:hidden">${tapeHtml}</div>
+                <div class="mono" style="display:flex;justify-content:space-between;font-size:14px;letter-spacing:.14em;color:rgba(20,18,13,.55);margin-top:6px"><span>08:00</span><span>SHADE IN HATCHED BLOCKS · WORK IN ORANGE</span><span>16:00</span></div>
+                <div id="pr-rows" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:18px">${rowsHtml}</div>
+                <div id="pr-foot" style="margin-top:20px;background:var(--amber);padding:13px 18px;display:flex;justify-content:space-between;align-items:center">
+                  <span class="mono" style="font-size:16px;letter-spacing:.13em;font-weight:500;color:var(--ink)">FIRST TEN MINUTES: CALL · COOL · DO NOT WAIT</span>
+                  <span class="mono" style="font-size:15px;letter-spacing:.13em;color:rgba(20,18,13,.7)">911</span>
+                </div>
+                <div class="mono" style="margin-top:15px;font-size:14px;letter-spacing:.17em;color:rgba(20,18,13,.55)">MODERATE WORK · IN SUN · LIMIT 28.0 °C · PEAK 30.3 °C WBGT</div>
+              </div>
+            </div>
+            <div id="pr-tape1" style="position:absolute;left:-46px;top:-8px;width:150px;height:44px;background:rgba(243,195,59,.85);transform:rotate(-28deg);box-shadow:0 3px 8px rgba(20,18,13,.18);opacity:0"></div>
+            <div id="pr-tape2" style="position:absolute;right:-46px;top:-8px;width:150px;height:44px;background:rgba(243,195,59,.85);transform:rotate(28deg);box-shadow:0 3px 8px rgba(20,18,13,.18);opacity:0"></div>
+            <div id="pr-stamp" style="position:absolute;right:26px;bottom:20px;width:172px;height:172px;border-radius:50%;border:5px solid var(--orange);color:var(--orange);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-family:'Plex Sans';font-size:22px;line-height:1.15;letter-spacing:.04em;background:rgba(251,247,238,.88);opacity:0">ONE PAGE<br>PIN IT UP</div>
+          </div>
+        </div>`;
+
+        const h1 = $('pr-h1'), h2 = $('pr-h2'), sub = $('pr-sub'), lis = [...$('pr-list').children];
+        const wrap = $('pr-sheetwrap'), sheet = $('pr-sheet'), job = $('pr-job'), stats = $('pr-stats');
+        const tape = $('pr-tape'), rowEls = [...$('pr-rows').children], foot = $('pr-foot');
+        const t1 = $('pr-tape1'), t2 = $('pr-tape2'), stamp = $('pr-stamp');
+
+        return (t) => {
+          rise(h1, lin(t, 0.8, 1.4), 60);
+          rise(h2, lin(t, 1.2, 1.8), 60);
+          rise(sub, lin(t, 2.2, 2.8), 26);
+          lis.forEach((n, i) => rise(n, lin(t, 3.9 + i * 0.45, 3.9 + i * 0.45 + 0.5), 20));
+
+          const sp = easeOut(lin(t, 0.5, 2.0));
+          const float = Math.sin(Math.max(0, t - 2.2) * 0.9) * 4;
+          wrap.style.opacity = lin(t, 0.5, 1.0).toFixed(3);
+          wrap.style.transform = `translateY(${((1 - sp) * 180 + float).toFixed(2)}px) rotate(${((1 - sp) * 2.4).toFixed(3)}deg)`;
+
+          job.style.opacity = lin(t, 1.4, 1.8).toFixed(3);
+          rise(stats, lin(t, 1.9, 2.5), 18);
+          const tp = easeIO(lin(t, 2.9, 4.1));
+          tape.style.clipPath = `inset(0 ${((1 - tp) * 100).toFixed(2)}% 0 0)`;
+          rowEls.forEach((n, i) => rise(n, lin(t, 4.3 + i * 0.17, 4.3 + i * 0.17 + 0.45), 14));
+          rise(foot, lin(t, 5.6, 6.0), 14);
+          t1.style.opacity = lin(t, 6.8, 7.2).toFixed(3);
+          t2.style.opacity = lin(t, 6.9, 7.3).toFixed(3);
+          const q = easeOut(lin(t, 7.7, 8.2));
+          stamp.style.opacity = clamp(lin(t, 7.6, 7.9)).toFixed(3);
+          stamp.style.transform = `rotate(-11deg) scale(${(1.45 - 0.45 * q).toFixed(3)})`;
+        };
       }
 
-      if (card === 'end') {
-        const word = document.querySelector('.e-word');
-        word.style.opacity = '0';
-        word.style.transform = 'scale(0.94)';
-        word.style.transition = 'opacity 500ms ease, transform 900ms cubic-bezier(.2,.8,.2,1)';
-        at(60, () => { word.style.opacity = '1'; word.style.transform = 'none'; });
-        rise($('e-line'), 520);
-        rise($('e-sub'), 860);
-        rise($('e-chips'), 1200);
+      /* --------------------------------------------------------------- CLOSE */
+      function closeScene() {
+        stage.innerHTML = `
+        <div class="scene" id="s-close">
+          <div class="layer darkbg"></div>
+          <div class="layer dots" style="opacity:.8"></div>
+          <div id="cl-glow" style="position:absolute;width:1500px;height:1500px;border-radius:50%;left:50%;top:50%;margin:-730px 0 0 -750px;background:radial-gradient(circle, rgba(243,195,59,.20), rgba(224,73,28,.10) 42%, transparent 68%)"></div>
+          <div style="position:absolute;left:0;right:0;top:226px;text-align:center">
+            <div class="anton" id="cl-word" style="font-size:360px;line-height:1;color:var(--cream)">SHADE<span style="color:var(--orange)">.</span></div>
+            <div id="cl-tag" style="font-size:60px;color:rgba(246,240,228,.92);margin-top:-8px">A heat plan, not a heat warning.</div>
+            <div id="cl-chips" style="display:flex;gap:22px;justify-content:center;margin-top:54px">
+              <span class="cl-chip mono">FREE</span><span class="cl-chip mono">NO ACCOUNT</span><span class="cl-chip mono">NO API KEY</span>
+            </div>
+            <div class="mono" id="cl-url" style="margin-top:36px;font-size:27px;letter-spacing:.12em;color:var(--amber)">github.com/ashtonfang1/genhacks</div>
+          </div>
+        </div>`;
+        const glow = $('cl-glow'), word = $('cl-word'), tag = $('cl-tag'), chips = [...$('cl-chips').children], url = $('cl-url');
+        return (t) => {
+          glow.style.transform = `scale(${1 + 0.05 * Math.sin(t * 0.34)})`;
+          const w = easeOut(lin(t, 0.4, 1.25));
+          word.style.opacity = lin(t, 0.4, 1.1).toFixed(3);
+          word.style.transform = `scale(${(0.93 + 0.07 * w).toFixed(4)})`;
+          rise(tag, lin(t, 1.9, 2.6), 28);
+          chips.forEach((c, i) => rise(c, lin(t, 3.7 + i * 0.22, 3.7 + i * 0.22 + 0.5), 20));
+          rise(url, lin(t, 5.0, 5.6), 18);
+        };
       }
-
-      function start() {
-        play();
-        // Slow push-in for the whole card, so the frame never freezes.
-        if (dur > 0) {
-          const stage = $('stage');
-          stage.style.transformOrigin = '50% 46%';
-          stage.style.transform = 'scale(1)';
-          stage.style.transition = `transform ${dur}s cubic-bezier(.37,0,.24,1)`;
-          requestAnimationFrame(() => {           stage.style.transform = 'scale(1.022)'; });
-        }
-      }
-
-      if (!manual && !hold) start();
-      window.__play = play;
-      window.__go = start;
-      window.__ready = true;
     </script>
   </body>
 </html>

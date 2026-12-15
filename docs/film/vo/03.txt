@@ -1,0 +1,1 @@
+Shade turns a forecast into a plan. It reads the weather hour by hour, works out the real heat load, and builds a shift that keeps the crew under the limit. With every break on the clock.

@@ -73,7 +73,7 @@ The default view opens a **real heat-wave day** (Toronto, 23 June 2025, 35.6 °C
 - Press **Ask Shade** in the header and ask "how many breaks?".
 - Press **Move the start** on **Plan**, or pick another window on **Conditions**.
 - Switch to **Phoenix**, **Heavy**, **not acclimatised**, 12:00–16:00 to see the stop branch.
-- Open the [3-minute narrated film](docs/demo.mp4). It has animated cards, real app motion, a voiceover and an original score. The [poster](docs/demo-poster.png) is the thumbnail.
+- Open the [3-minute narrated film](docs/demo.mp4). It is 2:50 long at 1920 × 1080 and 60 fps: designed motion cards, real app motion, a new voiceover and an original score. The [poster](docs/demo-poster.png) is the thumbnail, and the [voiceover script and timings](docs/demo-vo.md) are in the docs.
 
 ![The demo film title card: Shade, a heat plan, not a heat warning](docs/demo-poster.png)
 
@@ -159,4 +159,4 @@ node scripts/fetch-samples.mjs
 
 ## Built for
 
-**GenHacks 2026** — track: Healthcare & Environmental. See [docs/hackathon.md](docs/hackathon.md) for the submission brief and [docs/demo-script.md](docs/demo-script.md) for the shot list. The 3-minute narrated film is in [docs/demo.mp4](docs/demo.mp4), with a [poster](docs/demo-poster.png).
+**GenHacks 2026** — track: Healthcare & Environmental. See [docs/hackathon.md](docs/hackathon.md) for the submission brief and [docs/demo-script.md](docs/demo-script.md) for the shot list. The 2:50 narrated film (1920 × 1080, 60 fps) is in [docs/demo.mp4](docs/demo.mp4), with a [poster](docs/demo-poster.png).

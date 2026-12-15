@@ -39,7 +39,7 @@ Deadline: **26 December 2026, 5:00 PM ET**. Late entries are not judged.
 - **Impact.** Heat is the leading weather-related cause of death. Shade targets people who must work in it, and answers the question they actually have: how much work is safe, hour by hour. It goes further than a number: clock times for every break, water for the whole crew, a printable shift card, and a message to send.
 - **Technical execution.** A real WBGT model, the ACGIH criteria, a time-weighted-average solver, an optimiser for start times, a clock-block schedule, crew water totals, °C/°F display, share links, print styles, an assistant that edits the plan, **51 unit tests**, and a five-page responsive app with no backend.
 - **Creativity.** Existing tools report a number; Shade returns a schedule, assumes rest in shade, shows what a cooler start is worth, and turns the result into something a crew can use: a card on the wall and a message on the phone. The interface is a **field docket** — paper, safety orange, a shift tape, numbered breaks and a hatched over-limit zone — not another dark dashboard.
-- **Presentation.** Five pages that share one job: the plan, conditions, the job, the guide and the method. A black job strip carries the place, date, shift and crew on every page. A one-page print card for a normal shift and a demo PDF show the output. A 3-minute narrated film is in `docs/demo.mp4`; the shot list is in `docs/demo-script.md`.
+- **Presentation.** Five pages that share one job: the plan, conditions, the job, the guide and the method. A black job strip carries the place, date, shift and crew on every page. A one-page print card for a normal shift and a demo PDF show the output. A 2:50 narrated film at 1920 × 1080 and 60 fps is in `docs/demo.mp4`; the shot list is in `docs/demo-script.md`.
 
 ## Files for the submission
 
@@ -49,9 +49,9 @@ Deadline: **26 December 2026, 5:00 PM ET**. Late entries are not judged.
 - `docs/screenshot-mobile.png` — the phone layout with the bottom tab bar.
 - `docs/screenshot-stop.png` — the stop branch: no safe work, even in shade.
 - `docs/shift-card.pdf` — the one-page print output.
-- `docs/demo.mp4` — a 3-minute narrated film: animated cards, real app motion, voiceover, original score.
+- `docs/demo.mp4` — a 2:50 narrated film at 1920 × 1080, 60 fps: designed motion cards, real app motion, voiceover, original score.
 - `docs/demo-poster.png` — the film poster and video thumbnail.
-- `docs/demo-script.md` — the shot list and the film structure.
+- `docs/demo-script.md` — the shot list and the film structure. `docs/demo-vo.md` — the voiceover script, timings and rebuild steps.
 - `docs/shade-devpost-files.zip` — one download with the gallery images in order, the film, the poster, the shift card and the docs.
 
 ## Before you submit

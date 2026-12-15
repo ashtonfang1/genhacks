@@ -1,0 +1,1 @@
+Conditions shows the whole day on one curve, and the hours that cross the line. Then it answers a better question. When should we start? It tests every half-hour start, and finds the window with the most time on the clock. Same shift. Cooler hours. Almost two extra hours of work.
