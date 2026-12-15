@@ -11,6 +11,7 @@ Everything to paste, in order: links, each form field, video, gallery, and the u
 | Film file (2:50, 1080p60, 54 MB) | `docs/demo.mp4` — upload to YouTube or Vimeo, embedding on |
 | Film on GitHub | <https://github.com/ashtonfang1/genhacks/blob/main/docs/demo.mp4> |
 | Download pack (56 MB, everything in one zip) | <https://github.com/ashtonfang1/genhacks/raw/main/docs/shade-devpost-files.zip> |
+| Zip for Devpost's Upload a File field (under 35 MB) | `docs/shade-devpost-upload.zip` |
 | Poster / video thumbnail | `docs/demo-poster.png` |
 | Track | Healthcare & Environmental |
 
@@ -97,6 +98,13 @@ Open the live demo: <https://shade-s5p9up-preview.freebuff.site>. It opens on a 
 7. **Units and phone** — switch **°C / °F** in the header; make the window narrow for the phone layout with the bottom tab bar.
 8. **Live forecast** — on **Job**, press **Live**: the badge changes to LIVE FORECAST and the plan uses today's weather for Toronto. Search for any other city to load its forecast (Open-Meteo, free, no key).
 
+## Additional info (for judges and organizers)
+
+This part of the Devpost form asks two things. Both are optional.
+
+- **Upload a File (limit 35 MB)** — an extra file for judges. The full pack `docs/shade-devpost-files.zip` is 56 MB, so it does not fit here. Upload `docs/shade-devpost-upload.zip` instead (under 35 MB): it holds a 720p copy of the film, the ten gallery images, the shift-card PDF, the docs and the film scripts, plus `START-HERE.txt` with the links. If you leave this empty, judges can still open the live demo and the video link.
+- **Sponsor / Special Prizes** — the prize categories you want to be considered for. Select **Healthcare & Environmental track winner** only. Do not select the other tracks: the rules say to pick one track, and Shade fits Healthcare & Environmental. Do not select **Best Use of Deployxa**: Shade is not deployed on Deployxa.
+
 ## Video
 
 Upload `docs/demo.mp4` (2 min 50 s, 1920 × 1080, 60 fps, 54 MB) to YouTube or Vimeo. Turn embedding on. Use `docs/demo-poster.png` as the thumbnail. Paste the link into **Video demo link**. The film is inside the 3-minute limit of the rules.
@@ -124,7 +132,8 @@ Ten images, in this order. They are in `docs/shade-devpost-files.zip` under `gal
 4. Paste the project name, the tagline and every field from this file.
 5. Add links: live demo, GitHub repo, and the video link.
 6. Add the Built With tags.
-7. Upload the ten gallery images in order.
-8. Add every teammate on Devpost (only you if solo).
-9. Press Preview, check every link opens, then Submit.
-10. Deadline: **26 December 2026, 5:00 PM ET**.
+7. Upload the ten gallery images in order (from `gallery/` in the full pack).
+8. In **Additional info**: upload `docs/shade-devpost-upload.zip` under **Upload a File**, and select **Healthcare & Environmental track winner** under **Sponsor / Special Prizes**.
+9. Add every teammate on Devpost (only you if solo).
+10. Press Preview, check every link opens, then Submit.
+11. Deadline: **26 December 2026, 5:00 PM ET**.

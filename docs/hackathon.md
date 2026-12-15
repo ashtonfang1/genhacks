@@ -55,6 +55,7 @@ Deadline: **26 December 2026, 5:00 PM ET**. Late entries are not judged.
 - `docs/demo-poster.png` — the film poster and video thumbnail.
 - `docs/demo-script.md` — the shot list and the film structure. `docs/demo-vo.md` — the voiceover script, timings and rebuild steps.
 - `docs/shade-devpost-files.zip` — one download with the gallery images in order, the film, the poster, the shift card and the docs.
+- `docs/shade-devpost-upload.zip` — the under-35 MB zip for the Devpost **Upload a File** field (Additional info): a 720p copy of the film, the ten gallery images, the shift-card PDF, the docs and the film scripts.
 
 ## Before you submit
 
