@@ -43,6 +43,8 @@ Deadline: **26 December 2026, 5:00 PM ET**. Late entries are not judged.
 
 ## Files for the submission
 
+- Live demo — <https://shade-s5p9up-preview.freebuff.site> (static app on Freebuff Sites; the worker and manifest are in `site/`).
+- `docs/devpost-submission.md` — every Devpost field ready to paste, links, gallery order and the upload checklist.
 - `docs/screenshot.png` — the Plan page.
 - `docs/screenshot-conditions.png` — the Conditions page.
 - `docs/screenshot-guide.png`, `docs/screenshot-method.png`, `docs/screenshot-job.png` — the other pages.
@@ -57,7 +59,7 @@ Deadline: **26 December 2026, 5:00 PM ET**. Late entries are not judged.
 ## Before you submit
 
 - [ ] Upload `docs/demo.mp4` to YouTube or Vimeo. Use `docs/demo-poster.png` as the thumbnail.
-- [ ] Deploy the app and put the public link on the project page.
+- [x] Deploy the app: live demo at <https://shade-s5p9up-preview.freebuff.site> (put this link on the project page).
 - [ ] Add the repository link, the track and every teammate on Devpost.
 - [ ] Check the deadline: **26 December 2026, 5:00 PM ET**.
 

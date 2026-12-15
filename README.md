@@ -6,6 +6,8 @@ Shade turns an hourly weather forecast into a work/rest plan for people who work
 
 Most heat tools tell you a number or a colour. Shade tells you **when to work, when to stop, how much water to bring for the crew, and what to tell everyone** — then gives you a one-page card to print or a message to send.
 
+**Live demo:** <https://shade-s5p9up-preview.freebuff.site> — open it in any browser. No install, no account.
+
 ![The Shade Plan page: a 3 h 20 min heat plan for an 8-hour shift in a Toronto heat wave](docs/screenshot.png)
 
 ---
@@ -63,7 +65,7 @@ If even the shade is over the limit, Shade does not invent a break. It says stop
 
 ## Try the demo
 
-The default view opens a **real heat-wave day** (Toronto, 23 June 2025, 35.6 °C) so the product works with no network. Go to **Job** and press **Live** to load today's forecast for any city, or switch to the Phoenix sample for dry extreme heat.
+Open the live demo: <https://shade-s5p9up-preview.freebuff.site>. It opens on a **real heat-wave day** (Toronto, 23 June 2025, 35.6 °C) so the product works with no network. Go to **Job** and press **Live** to load today's forecast for any city, or switch to the Phoenix sample for dry extreme heat. Or run it on your machine (see [Run it](#run-it)).
 
 - Drag or tap the heat curve to inspect any hour.
 - Read the break times and the timeline on **Plan**.
@@ -122,6 +124,7 @@ The app shows its work on the **Method** page, including the limits table, the t
 - **Print styles** — a dedicated `@media print` sheet, not a screenshot of the app.
 - **Vitest** — **51 unit tests** for the heat formulas, the limits table, plan invariants, clock blocks, break water, crew totals, units, share links, the crew message, routing and saved settings.
 - **Open-Meteo** — free hourly forecast and place search, with no key. Two real archive days are bundled so the demo works offline.
+- **Static hosting** — `npm run build` writes `dist/`, served by a one-line worker on Freebuff Sites (`site/`).
 
 ## Run it
 
@@ -159,4 +162,4 @@ node scripts/fetch-samples.mjs
 
 ## Built for
 
-**GenHacks 2026** — track: Healthcare & Environmental. See [docs/hackathon.md](docs/hackathon.md) for the submission brief and [docs/demo-script.md](docs/demo-script.md) for the shot list. The 2:50 narrated film (1920 × 1080, 60 fps) is in [docs/demo.mp4](docs/demo.mp4), with a [poster](docs/demo-poster.png).
+**GenHacks 2026** — track: Healthcare & Environmental. See [docs/hackathon.md](docs/hackathon.md) for the submission brief and [docs/demo-script.md](docs/demo-script.md) for the shot list. The 2:50 narrated film (1920 × 1080, 60 fps) is in [docs/demo.mp4](docs/demo.mp4), with a [poster](docs/demo-poster.png). Live demo: <https://shade-s5p9up-preview.freebuff.site>. Every Devpost field is ready to paste in [docs/devpost-submission.md](docs/devpost-submission.md).
