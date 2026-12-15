@@ -14,6 +14,8 @@ Everything to paste, in order: links, each form field, video, gallery, and the u
 | Poster / video thumbnail | `docs/demo-poster.png` |
 | Track | Healthcare & Environmental |
 
+The live demo runs on Freebuff Sites at the preview address above. That address is public and is the link to use. The reserved production address `https://shade-s5p9up.freebuff.site` is not published.
+
 ## Form fields
 
 **Project name:** Shade
@@ -34,9 +36,9 @@ Five pages share one job:
 
 - **Plan** — the verdict, the shift card, the heat curve, the timeline, every break time, the hourly table, and the print and share tools.
 - **Conditions** — the whole day on one curve, and the best start times. It tests every half-hour start and finds the window with the most time on the clock: 5 h 10 min from 06:00, 1 h 50 min more than the 08:00 start.
-- **Job** — five inputs: workload, sun, shift, crew, and acclimatisation. Four people means 10.0 L of water and 1 × 18 L jug; not acclimatised drops the limit and the plan gets stricter.
+- **Job** — five inputs: workload, sun, shift, crew, and acclimatisation. Four people means 10.0 L of water; the Guide and the print card add “Bring 1 × 18 L jug.” Not acclimatised drops the limit from 28.0 °C to 25.0 °C, and the plan gets stricter.
 - **Guide** — water, rest, the two heat emergencies, and the first ten minutes of a heat-stroke response.
-- **Method** — the formulas, the ACGIH limits, a glossary, and the sources.
+- **Method** — the formulas, the ACGIH limits, a glossary (“Words used here”), and the sources.
 
 **Ask Shade** answers in plain words and edits the plan live ("How many breaks?", "I am not acclimatised"). Every answer is calculated, not generated. The plan prints on one A4 page, becomes a short crew message, and fits in a share link. No account, no API key, no backend.
 
@@ -80,20 +82,20 @@ The 2:50 film is built with our own pipeline: an HTML motion stage rendered fram
 
 ### Built With
 
-react, reactjs, typescript, vite, vitest, html5, css3, svg, lucide-react, open-meteo, freebuff-sites, kokoro, ffmpeg, playwright
+reactjs, typescript, vite, vitest, html5, css3, svg, lucide-react, open-meteo, freebuff-sites, kokoro, ffmpeg, playwright
 
 ### Try it out (for judges)
 
-Open the live demo: <https://shade-s5p9up-preview.freebuff.site>. It opens on a real heat-wave day (Toronto, 23 June 2025, 35.6 °C), so it works with no network.
+Open the live demo: <https://shade-s5p9up-preview.freebuff.site>. It opens on a real heat-wave day (Toronto, 23 June 2025, 35.6 °C), so it works with no network. Do these steps in order.
 
 1. **Plan** — read the verdict: 3 h 20 on the clock, 4 h 40 in shade, 6 breaks, 2.5 L per person. Scroll for the timeline, every break with water, and the hourly table.
 2. **Conditions** — the heat curve, the coolest hours, and the ranked start times: 06:00 gives 5 h 10 on the clock (+1 h 50).
-3. **Job** — press + under Crew three times: water becomes 10.0 L for four people, 1 × 18 L jug. Switch Acclimatised off: the limit drops to 25.0 °C and the plan gets stricter (0 min on the clock, stop work).
-4. **Ask Shade** — tap "How many breaks?" and "I am not acclimatised": the answer is in words and the plan changes.
-5. **Print the shift card** on Plan for the one-page A4 output, or copy the crew message.
-6. Switch to **Phoenix**, **Heavy**, **not acclimatised**, 12:00–16:00 to see the stop branch.
-7. Switch **°C / °F** in the header; make the window narrow for the phone layout with the bottom tab bar.
-8. On **Job**, press **Live** to load today's forecast for any city (Open-Meteo, free, no key).
+3. **Ask Shade** — open it from the header. Tap "How many breaks?": the answer says you get 6 breaks, 25 to 55 minutes each, starting at 10:35. Tap "I am not acclimatised": the answer explains the stricter limit, and the plan resets to 0 min on the clock.
+4. **Job** — press **Reset** to return to the default day, then press + under Crew three times: water becomes 10.0 L for four people. (The Guide page and the print card add "Bring 1 × 18 L jug.") Switch **Acclimatised** off: the limit drops from 28.0 °C to 25.0 °C and the plan becomes stop work, 0 min on the clock.
+5. **Print** — press **Reset** on Job to return to the default day. On **Plan**, press **Print the shift card** for the one-page A4 output, or copy the crew message.
+6. **Stop branch** — on Job choose **Phoenix**, **Heavy**, **not acclimatised**, shift 12:00–16:00: the plan shows 0 min on the clock, 4 h stopped, limit 24.0 °C.
+7. **Units and phone** — switch **°C / °F** in the header; make the window narrow for the phone layout with the bottom tab bar.
+8. **Live forecast** — on **Job**, press **Live**: the badge changes to LIVE FORECAST and the plan uses today's weather for Toronto. Search for any other city to load its forecast (Open-Meteo, free, no key).
 
 ## Video
 
